@@ -111,8 +111,9 @@ Lean と Mathlib は v4.37.1 に固定している。
 | 6.1 | `TopologyViaLogic/Chapter6/Subsystem.lean` | 済。部分空間の位相は、本書の「finest」を「coarsest」と読み替えた(下記) |
 | 6.2 | `TopologyViaLogic/Chapter6/Sublocale.lean` | 済。定理6.2.9の各表示は、それぞれ `Nucleus A` と比較した((ii) は命題6.2.2の形) |
 | 6.3 | `TopologyViaLogic/Chapter6/Sum.lean` | 済。命題6.3.4は任意個の分解に一般化した。相補的な対は添字が `Bool` の場合 |
-| 6.4 | `TopologyViaLogic/Chapter6/Product.lean` | 済。積空間 `X × Y` が `Spat` で得られることも示した。反例(空間的でない積)は対象外 |
+| 6.4 | `TopologyViaLogic/Chapter6/Product.lean` | 済。積空間 `X × Y` が `Spat` で得られることも示した |
 | 6.4 | `TopologyViaLogic/Chapter6/GeneralProduct.lean` | 済。任意の族の積。本書の素描と違い、準基 `(i, a)` で表示した |
+| 6.4 | `TopologyViaLogic/Chapter6/NonSpatialProduct.lean` | 済。空間的でない積の反例。本書は文献を引くだけなので、実数直線の有理数全体と無理数全体の積を使い、空でない Hausdorff 空間の互いに交わらない稠密部分空間について一般に示した |
 | 7.1 | `TopologyViaLogic/Chapter7/Specialization.lean` | 済。Mathlib の `⤳` とは向きが逆 |
 | 7.2 | `TopologyViaLogic/Chapter7/Disjunction.lean` | 済。命題7.2.2の逆に対する2つの反例を含む |
 | 7.3 | `TopologyViaLogic/Chapter7/Scott.lean` | 済。Mathlib の `Topology.scott` を使い、開集合が本書の定義と一致することを示した。演習5を含む |
@@ -154,4 +155,3 @@ Lean と Mathlib は v4.37.1 に固定している。
 
 - 各章の演習(第7章の演習5と、第10章の演習7〜13・15 の大部分を除く)
 - 4.1〜4.3節の一般の代数理論、例5.1.2〜5.1.5と5.2.2、3.7節の準基による表示
-- 6.4節の反例(空間的でない積)

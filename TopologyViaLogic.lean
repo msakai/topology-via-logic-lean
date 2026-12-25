@@ -12,6 +12,7 @@ public import TopologyViaLogic.Chapter6.Sublocale
 public import TopologyViaLogic.Chapter6.Sum
 public import TopologyViaLogic.Chapter6.Product
 public import TopologyViaLogic.Chapter6.GeneralProduct
+public import TopologyViaLogic.Chapter6.NonSpatialProduct
 public import TopologyViaLogic.Chapter7.Specialization
 public import TopologyViaLogic.Chapter7.Disjunction
 public import TopologyViaLogic.Chapter7.Scott

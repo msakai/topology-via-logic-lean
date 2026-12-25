@@ -123,6 +123,7 @@ Lean と Mathlib は v4.37.1 に固定している。
 | 8.6 | `TopologyViaLogic/Chapter8/FunctionSpace.lean` | 済。関数空間の点が連続写像であること(定理8.6.2)と、評価写像の連続性(命題8.6.3)。演習は未着手 |
 | 9.1 | `TopologyViaLogic/Chapter9/Algebraic.lean` | 済。`Idl(P)` は Mathlib の `Order.Ideal`、compact 元は `IsCompactElement`(定義が本書と一致)を使った |
 | 9.2 | `TopologyViaLogic/Chapter9/Spectral.lean` | 済。定理9.2.2は3条件の同値として示した。空間については Mathlib の `SpectralSpace` との同値も示した |
+| 9.3 | `TopologyViaLogic/Chapter9/Coprime.lean`、`TopologyViaLogic/Chapter9/StoneDuality.lean` | 済。定理9.3.8は対象の対応と射の全単射として述べ、圏同値としては書いていない。命題9.3.5は本書の「spectral」を「spectral algebraic」に直した(分解の存在に必要) |
 
 4.1〜4.3節は、4.4節で使う定義4.3.3と4.3.4をフレームに限って定式化した。一般の代数理論は扱わない。
 
@@ -130,5 +131,6 @@ Lean と Mathlib は v4.37.1 に固定している。
 
 本書の誤植と思われる箇所: 定義6.1.1 は部分空間の位相を「包含写像を連続にする finest な位相」とするが、
 22ページの用語(finest は開集合が最も多い)に従えば「coarsest」が正しい。
+命題9.3.5 は D を spectral locale とするが、compact open の coprime 分解が存在するには spectral algebraic が必要である。
 
 次は第9章(代数的半順序、スペクトル的ロケール、Stone 双対性)。

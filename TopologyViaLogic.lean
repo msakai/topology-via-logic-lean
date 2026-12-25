@@ -36,3 +36,4 @@ public import TopologyViaLogic.Chapter10.ScottDomains
 public import TopologyViaLogic.Chapter10.MubClosure
 public import TopologyViaLogic.Chapter10.StronglyAlgebraic
 public import TopologyViaLogic.Chapter10.IcdClosed
+public import TopologyViaLogic.Chapter10.DomainEquations

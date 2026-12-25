@@ -86,3 +86,26 @@ structure TopSystem where
 第3章は必要な分だけ Mathlib に対応付ける。演習は後で使うものに限る。
 
 最初の作業範囲は、第5章と8.1〜8.2節とする。
+
+## 6. ビルド
+
+```sh
+lake exe cache get   # 初回のみ(Mathlib のビルド済みファイルを取得)
+lake build
+```
+
+Lean と Mathlib は v4.37.1 に固定している。
+
+## 7. 進捗
+
+| 節 | ファイル | 状態 |
+|---|---|---|
+| 5.1–5.2 | `TopologyViaLogic/Chapter5/System.lean` | 定義はすべて済。例は 5.1.6 のみ(`Space.lean`) |
+| 5.3 | `TopologyViaLogic/Chapter5/Space.lean` | 済。定理5.3.2は非形式的な主張なので対象外 |
+| 5.4 | `TopologyViaLogic/Chapter5/Locale.lean` | 済。例5.4.4(Kahn 領域)は3.7節の後 |
+| 5.5 | `TopologyViaLogic/Chapter5/Sober.lean` | 済 |
+| 7.1 | `TopologyViaLogic/Chapter7/Specialization.lean` | 8.2節に必要な定義7.1.1と7.1.4のみ |
+| 8.1 | `TopologyViaLogic/Chapter8/ScottOpenFilter.lean` | 済 |
+| 8.2 | `TopologyViaLogic/Chapter8/HofmannMislove.lean` | 済。定理8.2.6は連言・選言を集合の共通部分・和集合として定式化した。(i) の分配則は集合演算の分配則に帰着するため、独立した定理にはしていない |
+
+次は4.4節(フレームの生成元と関係)、続いて第6章。

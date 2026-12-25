@@ -46,3 +46,5 @@ public import TopologyViaLogic.Chapter11.Lists
 public import TopologyViaLogic.Chapter11.ListDomain
 public import TopologyViaLogic.Chapter11.PlotkinHoare
 public import TopologyViaLogic.Chapter12.Pierce
+public import TopologyViaLogic.Chapter12.Quantale
+public import TopologyViaLogic.Chapter12.Zariski

@@ -26,3 +26,4 @@ public import TopologyViaLogic.Chapter9.Spectral
 public import TopologyViaLogic.Chapter9.Coprime
 public import TopologyViaLogic.Chapter9.StoneDuality
 public import TopologyViaLogic.Chapter9.Countability
+public import TopologyViaLogic.Chapter9.StoneSpace

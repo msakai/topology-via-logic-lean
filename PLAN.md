@@ -125,6 +125,7 @@ Lean と Mathlib は v4.37.1 に固定している。
 | 9.2 | `TopologyViaLogic/Chapter9/Spectral.lean` | 済。定理9.2.2は3条件の同値として示した。空間については Mathlib の `SpectralSpace` との同値も示した |
 | 9.3 | `TopologyViaLogic/Chapter9/Coprime.lean`、`TopologyViaLogic/Chapter9/StoneDuality.lean` | 済。定理9.3.8は対象の対応と射の全単射として述べ、圏同値としては書いていない。命題9.3.5は本書の「spectral」を「spectral algebraic」に直した(分解の存在に必要) |
 | 9.4 | `TopologyViaLogic/Chapter9/Countability.lean` | 済。定理9.4.2も対象の対応と射の全単射として述べた |
+| 9.5 | `TopologyViaLogic/Chapter9/StoneSpace.lean` | 済。Booleanization は `Spec K` の点集合の部分ブール代数として構成し、普遍性を示した。Lawson 位相は Mathlib のものとの一致も示した。演習は未着手 |
 
 4.1〜4.3節は、4.4節で使う定義4.3.3と4.3.4をフレームに限って定式化した。一般の代数理論は扱わない。
 
@@ -134,4 +135,4 @@ Lean と Mathlib は v4.37.1 に固定している。
 22ページの用語(finest は開集合が最も多い)に従えば「coarsest」が正しい。
 命題9.3.5 は D を spectral locale とするが、compact open の coprime 分解が存在するには spectral algebraic が必要である。
 
-次は第9章(代数的半順序、スペクトル的ロケール、Stone 双対性)。
+次は第10章(領域の構成: 持ち上げ、積、和、関数空間と Scott 領域、SFP、領域方程式)。

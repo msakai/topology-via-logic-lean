@@ -1,5 +1,7 @@
 module
 
+public import TopologyViaLogic.Chapter4.Coverage
+public import TopologyViaLogic.Chapter4.Presentation
 public import TopologyViaLogic.Chapter5.System
 public import TopologyViaLogic.Chapter5.Space
 public import TopologyViaLogic.Chapter5.Locale

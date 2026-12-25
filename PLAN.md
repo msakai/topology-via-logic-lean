@@ -100,6 +100,8 @@ Lean と Mathlib は v4.37.1 に固定している。
 
 | 節 | ファイル | 状態 |
 |---|---|---|
+| 4.4 | `TopologyViaLogic/Chapter4/Coverage.lean` | 定理4.4.2(C-イデアルのフレームとその普遍性)まで済 |
+| 4.4 | `TopologyViaLogic/Chapter4/Presentation.lean` | 済。`Fr⟨G\|R⟩` は自由フレームの商として定義し、C-イデアルのフレームが対応する表示を持つことを示した |
 | 5.1–5.2 | `TopologyViaLogic/Chapter5/System.lean` | 定義はすべて済。例は 5.1.6 のみ(`Space.lean`) |
 | 5.3 | `TopologyViaLogic/Chapter5/Space.lean` | 済。定理5.3.2は非形式的な主張なので対象外 |
 | 5.4 | `TopologyViaLogic/Chapter5/Locale.lean` | 済。例5.4.4(Kahn 領域)は3.7節の後 |
@@ -108,4 +110,6 @@ Lean と Mathlib は v4.37.1 に固定している。
 | 8.1 | `TopologyViaLogic/Chapter8/ScottOpenFilter.lean` | 済 |
 | 8.2 | `TopologyViaLogic/Chapter8/HofmannMislove.lean` | 済。定理8.2.6は連言・選言を集合の共通部分・和集合として定式化した。(i) の分配則は集合演算の分配則に帰着するため、独立した定理にはしていない |
 
-次は4.4節(フレームの生成元と関係)、続いて第6章。
+4.1〜4.3節は、4.4節で使う定義4.3.3と4.3.4をフレームに限って定式化した。一般の代数理論は扱わない。
+
+次は第6章(部分系、sublocale、和、積)。

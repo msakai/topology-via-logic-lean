@@ -7,8 +7,8 @@ public import TopologyViaLogic.Chapter11.Lists
 
 We construct a solution of the domain equation `D ≅ ({nil} + A × D)⊥` for every locally compact
 spatial `A`, in particular for spectral algebraic `A`. Its points are, as described in the book, the
-terminated finite lists, the unterminated finite lists and the infinite lists. (The book obtains it
-as a bilimit; that construction is not formalized.)
+terminated finite lists, the unterminated finite lists and the infinite lists. The book obtains it
+as a bilimit; that this gives the same result is shown in `TopologyViaLogic.Chapter11.ListBilimit`.
 -/
 
 @[expose] public section

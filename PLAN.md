@@ -137,7 +137,7 @@ Lean と Mathlib は v4.37.1 に固定している。
 | 11.2 | `TopologyViaLogic/Chapter11/Smyth.lean` | 済。定理11.2.2、命題11.2.3、命題11.2.5 は ΩD が coherent であることだけを仮定する(命題11.2.5 では E に仮定は要らない)。命題11.2.4 の束演算は前順序集合での上限・下限として述べた |
 | 11.3 | `TopologyViaLogic/Chapter11/Hoare.lean` | 済。命題11.3.3 は閉集合ではなく (ΩD)ᵒᵖ の分配則として、coprime を使って示した |
 | 11.4 | `TopologyViaLogic/Chapter11/Plotkin.lean`、`TopologyViaLogic/Chapter11/PlotkinUnion.lean` | 済。定理11.4.3、命題11.4.6、命題11.4.8 は D が spectral なら成り立つ。定理11.4.4 の二段の帰納法は、点(Plotkin 集合)から coprime を選ぶ議論に置き換えた |
-| 11.5 | `TopologyViaLogic/Chapter11/Lists.lean`、`TopologyViaLogic/Chapter11/ListDomain.lean`、`TopologyViaLogic/Chapter11/PlotkinHoare.lean` | 済。命題11.5.1 は領域方程式の任意の解について示し、解はリストの空間として具体的に構成した。それが bilimit 解であることや spectral algebraic であることは示していない。P_PH が spectral algebraic であることも示した。第11章の演習は未着手 |
+| 11.5 | `TopologyViaLogic/Chapter11/Lists.lean`、`TopologyViaLogic/Chapter11/ListDomain.lean`、`TopologyViaLogic/Chapter11/ListBilimit.lean`、`TopologyViaLogic/Chapter11/PlotkinHoare.lean` | 済。命題11.5.1 は領域方程式の任意の解について示し、解はリストの空間として具体的に構成した。それが bilimit 解かつ始対象であること、A が spectral algebraic(strongly algebraic)ならこの解もそうであることも示した。P_PH が spectral algebraic であることも示した。第11章の演習は未着手 |
 | 12.1 | `TopologyViaLogic/Chapter12/Pierce.lean` | 済。中心冪等元と環の直積分解の対応、E(R) が Pierce スペクトルの clopen 全体と同型であることも示した |
 | 12.2 | `TopologyViaLogic/Chapter12/Quantale.lean`、`TopologyViaLogic/Chapter12/Zariski.lean` | 済。quantale は Mathlib の `IsQuantale`、普遍フレームは合同関係による商。Mathlib の `PrimeSpectrum` と同相であることも示した。冒頭で触れられている Hochster の定理は対象外(本書でも引用のみ) |
 | 12.3 | `TopologyViaLogic/Chapter12/MatrixIdeal.lean`、`TopologyViaLogic/Chapter12/FieldSpectrum.lean`、`TopologyViaLogic/Chapter12/SingularMatrices.lean` | 済。補題12.3.3 は Cohn の本に頼らず、行・列の基本変形から直接示した。体への準同型が素な行列イデアルを与えることも示したが、その逆(Cohn の定理)は本書でも引用のみなので対象外。第12章の演習は未着手 |
@@ -155,4 +155,3 @@ Lean と Mathlib は v4.37.1 に固定している。
 - 各章の演習(第7章の演習5と、第10章の演習7〜13・15 の大部分を除く)
 - 4.1〜4.3節の一般の代数理論、例5.1.2〜5.1.5と5.2.2、3.7節の準基による表示
 - 6.4節の反例(空間的でない積)、第9章の双対性の圏同値としての定式化
-- 11.5節のリストの領域が10.7節の bilimit 解に当たること

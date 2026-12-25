@@ -49,6 +49,7 @@ public import TopologyViaLogic.Chapter11.Plotkin
 public import TopologyViaLogic.Chapter11.PlotkinUnion
 public import TopologyViaLogic.Chapter11.Lists
 public import TopologyViaLogic.Chapter11.ListDomain
+public import TopologyViaLogic.Chapter11.ListBilimit
 public import TopologyViaLogic.Chapter11.PlotkinHoare
 public import TopologyViaLogic.Chapter12.Pierce
 public import TopologyViaLogic.Chapter12.Quantale

@@ -45,3 +45,4 @@ public import TopologyViaLogic.Chapter11.PlotkinUnion
 public import TopologyViaLogic.Chapter11.Lists
 public import TopologyViaLogic.Chapter11.ListDomain
 public import TopologyViaLogic.Chapter11.PlotkinHoare
+public import TopologyViaLogic.Chapter12.Pierce

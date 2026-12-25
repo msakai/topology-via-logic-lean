@@ -137,6 +137,7 @@ Lean と Mathlib は v4.37.1 に固定している。
 | 11.3 | `TopologyViaLogic/Chapter11/Hoare.lean` | 済。命題11.3.3 は閉集合ではなく (ΩD)ᵒᵖ の分配則として、coprime を使って示した |
 | 11.4 | `TopologyViaLogic/Chapter11/Plotkin.lean`、`TopologyViaLogic/Chapter11/PlotkinUnion.lean` | 済。定理11.4.3、命題11.4.6、命題11.4.8 は D が spectral なら成り立つ。定理11.4.4 の二段の帰納法は、点(Plotkin 集合)から coprime を選ぶ議論に置き換えた |
 | 11.5 | `TopologyViaLogic/Chapter11/Lists.lean`、`TopologyViaLogic/Chapter11/ListDomain.lean`、`TopologyViaLogic/Chapter11/PlotkinHoare.lean` | 済。命題11.5.1 は領域方程式の任意の解について示し、解はリストの空間として具体的に構成した。それが bilimit 解であることや spectral algebraic であることは示していない。P_PH が spectral algebraic であることも示した。第11章の演習は未着手 |
+| 12.1 | `TopologyViaLogic/Chapter12/Pierce.lean` | 済。中心冪等元と環の直積分解の対応、E(R) が Pierce スペクトルの clopen 全体と同型であることも示した |
 
 4.1〜4.3節は、4.4節で使う定義4.3.3と4.3.4をフレームに限って定式化した。一般の代数理論は扱わない。
 

@@ -18,7 +18,7 @@ formalized.
 
 open Order TopologicalSpace
 
-universe u v
+universe u v u₁ v₁
 
 namespace TopologyViaLogic
 
@@ -259,7 +259,7 @@ noncomputable def fold : Hom (streamFunctor X (kahn X)) (kahn X) :=
     (fun a => (exists_fold_open a).choose) fun p a => (exists_fold_open a).choose_spec p
 
 /-- For maps out of a spatial system, the points part determines the map. -/
-theorem IsSpatial.hom_ext {D : TopSystem.{u, u}} {E : TopSystem.{u, u}} (hD : D.IsSpatial)
+theorem IsSpatial.hom_ext {D : TopSystem.{u, v}} {E : TopSystem.{u₁, v₁}} (hD : D.IsSpatial)
     {f g : Hom D E} (h : ∀ x, f.pt x = g.pt x) : f = g :=
   Hom.ext (funext h) (DFunLike.ext _ _ fun b => hD.ext fun x => by
     rw [f.sat_iff, g.sat_iff, h])

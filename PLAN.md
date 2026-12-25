@@ -124,6 +124,7 @@ Lean と Mathlib は v4.37.1 に固定している。
 | 9.1 | `TopologyViaLogic/Chapter9/Algebraic.lean` | 済。`Idl(P)` は Mathlib の `Order.Ideal`、compact 元は `IsCompactElement`(定義が本書と一致)を使った |
 | 9.2 | `TopologyViaLogic/Chapter9/Spectral.lean` | 済。定理9.2.2は3条件の同値として示した。空間については Mathlib の `SpectralSpace` との同値も示した |
 | 9.3 | `TopologyViaLogic/Chapter9/Coprime.lean`、`TopologyViaLogic/Chapter9/StoneDuality.lean` | 済。定理9.3.8は対象の対応と射の全単射として述べ、圏同値としては書いていない。命題9.3.5は本書の「spectral」を「spectral algebraic」に直した(分解の存在に必要) |
+| 9.4 | `TopologyViaLogic/Chapter9/Countability.lean` | 済。定理9.4.2も対象の対応と射の全単射として述べた |
 
 4.1〜4.3節は、4.4節で使う定義4.3.3と4.3.4をフレームに限って定式化した。一般の代数理論は扱わない。
 

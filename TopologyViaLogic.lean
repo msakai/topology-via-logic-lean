@@ -21,3 +21,4 @@ public import TopologyViaLogic.Chapter8.Reals
 public import TopologyViaLogic.Chapter8.BitStreams
 public import TopologyViaLogic.Chapter8.CompactProduct
 public import TopologyViaLogic.Chapter8.FunctionSpace
+public import TopologyViaLogic.Chapter9.Algebraic

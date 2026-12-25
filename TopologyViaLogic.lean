@@ -17,3 +17,4 @@ public import TopologyViaLogic.Chapter7.Disjunction
 public import TopologyViaLogic.Chapter7.Scott
 public import TopologyViaLogic.Chapter8.ScottOpenFilter
 public import TopologyViaLogic.Chapter8.HofmannMislove
+public import TopologyViaLogic.Chapter8.Reals

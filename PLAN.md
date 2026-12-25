@@ -117,6 +117,7 @@ Lean と Mathlib は v4.37.1 に固定している。
 | 7.3 | `TopologyViaLogic/Chapter7/Scott.lean` | 済。Mathlib の `Topology.scott` を使い、開集合が本書の定義と一致することを示した。演習5を含む |
 | 8.1 | `TopologyViaLogic/Chapter8/ScottOpenFilter.lean` | 済 |
 | 8.2 | `TopologyViaLogic/Chapter8/HofmannMislove.lean` | 済。定理8.2.6は連言・選言を集合の共通部分・和集合として定式化した。(i) の分配則は集合演算の分配則に帰着するため、独立した定理にはしていない |
+| 8.3 | `TopologyViaLogic/Chapter8/Reals.lean` | 済。標準的な定理なので、本書のコンパクト性と Mathlib の `IsCompact` の一致を示し、証明は Mathlib のものを使った |
 
 4.1〜4.3節は、4.4節で使う定義4.3.3と4.3.4をフレームに限って定式化した。一般の代数理論は扱わない。
 

@@ -6,6 +6,7 @@ public import TopologyViaLogic.Chapter5.System
 public import TopologyViaLogic.Chapter5.Space
 public import TopologyViaLogic.Chapter5.Locale
 public import TopologyViaLogic.Chapter5.Sober
+public import TopologyViaLogic.Chapter5.Kahn
 public import TopologyViaLogic.Chapter6.Subsystem
 public import TopologyViaLogic.Chapter6.Sublocale
 public import TopologyViaLogic.Chapter6.Sum

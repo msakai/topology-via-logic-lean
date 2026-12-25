@@ -6,7 +6,7 @@ public import TopologyViaLogic.Chapter5.System
 /-!
 # Section 5.4: locales, localification, and descriptions of points
 
-Example 5.4.4 (the Kahn domain) is not formalized yet; it needs the frames of Section 3.7.
+Example 5.4.4 (the Kahn domain) is in `TopologyViaLogic.Chapter5.Kahn`.
 -/
 
 @[expose] public section

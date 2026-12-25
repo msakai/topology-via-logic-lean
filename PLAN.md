@@ -104,7 +104,8 @@ Lean と Mathlib は v4.37.1 に固定している。
 | 4.4 | `TopologyViaLogic/Chapter4/Presentation.lean` | 済。`Fr⟨G\|R⟩` は自由フレームの商として定義し、C-イデアルのフレームが対応する表示を持つことを示した |
 | 5.1–5.2 | `TopologyViaLogic/Chapter5/System.lean` | 定義はすべて済。例は 5.1.6 のみ(`Space.lean`) |
 | 5.3 | `TopologyViaLogic/Chapter5/Space.lean` | 済。定理5.3.2は非形式的な主張なので対象外 |
-| 5.4 | `TopologyViaLogic/Chapter5/Locale.lean` | 済。例5.4.4(Kahn 領域)は3.7節の後 |
+| 5.4 | `TopologyViaLogic/Chapter5/Locale.lean` | 済 |
+| 3.7, 5.4 | `TopologyViaLogic/Chapter5/Kahn.lean` | 定義3.7.5と例5.4.4。任意の記号集合 `X` 上の Kahn 領域の点が、有限・無限の列であることを示した。準基 `sₙ = 0`、`sₙ = 1` による表示は未着手 |
 | 5.5 | `TopologyViaLogic/Chapter5/Sober.lean` | 済 |
 | 6.1 | `TopologyViaLogic/Chapter6/Subsystem.lean` | 済。部分空間の位相は、本書の「finest」を「coarsest」と読み替えた(下記) |
 | 6.2 | `TopologyViaLogic/Chapter6/Sublocale.lean` | 済。定理6.2.9の各表示は、それぞれ `Nucleus A` と比較した((ii) は命題6.2.2の形) |

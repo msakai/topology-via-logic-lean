@@ -126,6 +126,7 @@ Lean と Mathlib は v4.37.1 に固定している。
 | 9.3 | `TopologyViaLogic/Chapter9/Coprime.lean`、`TopologyViaLogic/Chapter9/StoneDuality.lean` | 済。定理9.3.8は対象の対応と射の全単射として述べ、圏同値としては書いていない。命題9.3.5は本書の「spectral」を「spectral algebraic」に直した(分解の存在に必要) |
 | 9.4 | `TopologyViaLogic/Chapter9/Countability.lean` | 済。定理9.4.2も対象の対応と射の全単射として述べた |
 | 9.5 | `TopologyViaLogic/Chapter9/StoneSpace.lean` | 済。Booleanization は `Spec K` の点集合の部分ブール代数として構成し、普遍性を示した。Lawson 位相は Mathlib のものとの一致も示した。演習は未着手 |
+| 10.2 | `TopologyViaLogic/Chapter10/Basic.lean`、`TopologyViaLogic/Chapter10/Lifting.lean` | 済。`Basic.lean` は章共通の道具(部分フレーム、随伴、点による表示の検証)。10.1節は非形式的な導入なので対象外 |
 
 4.1〜4.3節は、4.4節で使う定義4.3.3と4.3.4をフレームに限って定式化した。一般の代数理論は扱わない。
 

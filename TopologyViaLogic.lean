@@ -27,3 +27,5 @@ public import TopologyViaLogic.Chapter9.Coprime
 public import TopologyViaLogic.Chapter9.StoneDuality
 public import TopologyViaLogic.Chapter9.Countability
 public import TopologyViaLogic.Chapter9.StoneSpace
+public import TopologyViaLogic.Chapter10.Basic
+public import TopologyViaLogic.Chapter10.Lifting

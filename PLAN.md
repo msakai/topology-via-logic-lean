@@ -120,6 +120,7 @@ Lean と Mathlib は v4.37.1 に固定している。
 | 8.3 | `TopologyViaLogic/Chapter8/Reals.lean` | 済。標準的な定理なので、本書のコンパクト性と Mathlib の `IsCompact` の一致を示し、証明は Mathlib のものを使った |
 | 8.4 | `TopologyViaLogic/Chapter8/BitStreams.lean` | 済。任意の記号集合上の Kahn 領域で示した(命題8.4.2は有限集合に限る) |
 | 8.5 | `TopologyViaLogic/Chapter8/CompactProduct.lean` | 済。定理8.5.8などは、空間でなく系について述べた。無限積の Tychonoff は対象外(本書でも引用のみ) |
+| 8.6 | `TopologyViaLogic/Chapter8/FunctionSpace.lean` | 済。関数空間の点が連続写像であること(定理8.6.2)と、評価写像の連続性(命題8.6.3)。演習は未着手 |
 
 4.1〜4.3節は、4.4節で使う定義4.3.3と4.3.4をフレームに限って定式化した。一般の代数理論は扱わない。
 
@@ -128,4 +129,4 @@ Lean と Mathlib は v4.37.1 に固定している。
 本書の誤植と思われる箇所: 定義6.1.1 は部分空間の位相を「包含写像を連続にする finest な位相」とするが、
 22ページの用語(finest は開集合が最も多い)に従えば「coarsest」が正しい。
 
-次は8.3〜8.6節(コンパクト性と実数、ビット列の例、積、局所コンパクト性と関数空間)。
+次は第9章(代数的半順序、スペクトル的ロケール、Stone 双対性)。

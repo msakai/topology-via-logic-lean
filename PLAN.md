@@ -122,6 +122,7 @@ Lean と Mathlib は v4.37.1 に固定している。
 | 8.5 | `TopologyViaLogic/Chapter8/CompactProduct.lean` | 済。定理8.5.8などは、空間でなく系について述べた。無限積の Tychonoff は対象外(本書でも引用のみ) |
 | 8.6 | `TopologyViaLogic/Chapter8/FunctionSpace.lean` | 済。関数空間の点が連続写像であること(定理8.6.2)と、評価写像の連続性(命題8.6.3)。演習は未着手 |
 | 9.1 | `TopologyViaLogic/Chapter9/Algebraic.lean` | 済。`Idl(P)` は Mathlib の `Order.Ideal`、compact 元は `IsCompactElement`(定義が本書と一致)を使った |
+| 9.2 | `TopologyViaLogic/Chapter9/Spectral.lean` | 済。定理9.2.2は3条件の同値として示した。空間については Mathlib の `SpectralSpace` との同値も示した |
 
 4.1〜4.3節は、4.4節で使う定義4.3.3と4.3.4をフレームに限って定式化した。一般の代数理論は扱わない。
 

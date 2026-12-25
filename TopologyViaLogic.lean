@@ -22,3 +22,4 @@ public import TopologyViaLogic.Chapter8.BitStreams
 public import TopologyViaLogic.Chapter8.CompactProduct
 public import TopologyViaLogic.Chapter8.FunctionSpace
 public import TopologyViaLogic.Chapter9.Algebraic
+public import TopologyViaLogic.Chapter9.Spectral

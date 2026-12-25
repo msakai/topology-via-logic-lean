@@ -132,7 +132,7 @@ Lean と Mathlib は v4.37.1 に固定している。
 | 10.4 | `TopologyViaLogic/Chapter10/Sums.lean` | 済。普遍性は disjoint sum について示した。coalesced sum は bottom の選択を引数に取る |
 | 10.5 | `TopologyViaLogic/Chapter10/FunctionSpaces.lean`、`TopologyViaLogic/Chapter10/ScottDomains.lean` | 済。例10.5.2 は10.7節のファイルにある。積・持ち上げ・coalesced sum・関数空間で閉じることも示した(冪領域は第11章) |
 | 10.6 | `TopologyViaLogic/Chapter10/MubClosure.lean`、`TopologyViaLogic/Chapter10/StronglyAlgebraic.lean`、`TopologyViaLogic/Chapter10/IcdClosed.lean` | 済。定理10.6.7 は補題10.6.6 からではなく点の側(階段関数)で示し、命題10.6.3 の König の補題は昇鎖条件による帰納法に置き換えた。補題10.6.6、表示、coprime の記述は別に示した |
-| 10.7 | `TopologyViaLogic/Chapter10/DomainEquations.lean`、`TopologyViaLogic/Chapter10/ReflectiveEmbedding.lean`、`TopologyViaLogic/Chapter10/InverseLimit.lean`、`TopologyViaLogic/Chapter10/Bilimit.lean`、`TopologyViaLogic/Chapter10/SFP.lean` | ビット列の方程式と切り詰めの列による記述は済。演習7〜13(反射的埋め込み、逆極限、bilimit、SFP)も済 |
+| 10.7 | `TopologyViaLogic/Chapter10/DomainEquations.lean`、`TopologyViaLogic/Chapter10/ReflectiveEmbedding.lean`、`TopologyViaLogic/Chapter10/InverseLimit.lean`、`TopologyViaLogic/Chapter10/Bilimit.lean`、`TopologyViaLogic/Chapter10/SFP.lean`、`TopologyViaLogic/Chapter10/RecursiveDomains.lean` | 済。`D ≅ [D → D]⊥` を含む領域方程式を bilimit で解き、解が始対象であることを示した。演習7〜10・12・15 は済み(演習15 は dcpo ではなく locale のクラスについて、関手の連続性は演習16 のように写像の有向な結びの保存として述べた)。演習11 は ΩD を dcpo とみなす後半、演習13 は filtered category への一般化を除く。演習16 は関数空間の連続性、演習6 は strongly algebraic locale が持ち上げ・積・disjoint sum で閉じることだけを示した。演習14(dcpo の圏での bilimit)と演習1〜5 は未着手 |
 | 11.1 | `TopologyViaLogic/Chapter11/Orders.lean` | 済。有限集合の前順序と、そのイデアル完備化を扱う共通の補題も含む |
 | 11.2 | `TopologyViaLogic/Chapter11/Smyth.lean` | 済。定理11.2.2、命題11.2.3、命題11.2.5 は ΩD が coherent であることだけを仮定する(命題11.2.5 では E に仮定は要らない)。命題11.2.4 の束演算は前順序集合での上限・下限として述べた |
 | 11.3 | `TopologyViaLogic/Chapter11/Hoare.lean` | 済。命題11.3.3 は閉集合ではなく (ΩD)ᵒᵖ の分配則として、coprime を使って示した |
@@ -152,7 +152,7 @@ Lean と Mathlib は v4.37.1 に固定している。
 
 本文の第12章まで一通り済んだ。主に残っているもの:
 
-- 各章の演習(第7章の演習5を除く)
+- 各章の演習(第7章の演習5と、第10章の演習7〜13・15 の大部分を除く)
 - 4.1〜4.3節の一般の代数理論、例5.1.2〜5.1.5と5.2.2、3.7節の準基による表示
 - 6.4節の反例(空間的でない積)、第9章の双対性の圏同値としての定式化
-- 10.7節の bilimit 解と、11.5節のリストの領域がそれに当たること
+- 11.5節のリストの領域が10.7節の bilimit 解に当たること

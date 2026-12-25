@@ -10,8 +10,8 @@ The Kahn domain `D = X*ω` over a discrete space `X` solves the domain equation 
 `X = 2` this is the domain of bit streams. We also identify its points with the coherent sequences
 of finite truncations, and compute the recursively defined function of Example 10.5.2.
 
-The solution of `D ≅ [D → D]⊥` by the bilimit construction is only sketched in the book, and is not
-formalized.
+The solution of `D ≅ [D → D]⊥` by the bilimit construction, which the book sketches in the text and
+develops in Exercises 7 to 16, is in `TopologyViaLogic.Chapter10.RecursiveDomains`.
 -/
 
 @[expose] public section

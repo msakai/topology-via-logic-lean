@@ -41,6 +41,7 @@ public import TopologyViaLogic.Chapter10.ReflectiveEmbedding
 public import TopologyViaLogic.Chapter10.InverseLimit
 public import TopologyViaLogic.Chapter10.Bilimit
 public import TopologyViaLogic.Chapter10.SFP
+public import TopologyViaLogic.Chapter10.RecursiveDomains
 public import TopologyViaLogic.Chapter11.Orders
 public import TopologyViaLogic.Chapter11.Smyth
 public import TopologyViaLogic.Chapter11.Hoare

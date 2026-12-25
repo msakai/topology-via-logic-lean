@@ -26,21 +26,6 @@ variable {X : Type u} {Y : Type v}
 
 namespace KSeq
 
-/-- The empty sequence. -/
-abbrev nil : KSeq X := fin []
-
-/-- Adding a symbol at the front of a sequence, the book's `b :: s`. -/
-def cons (b : X) : KSeq X → KSeq X
-  | fin l => fin (b :: l)
-  | inf f => inf fun n => Nat.casesOn n b f
-
-theorem take_succ_cons (b : X) (s : KSeq X) (n : ℕ) : (cons b s).take (n + 1) = b :: s.take n := by
-  cases s with
-  | fin l => rfl
-  | inf f => simp [cons, take, List.range_succ_eq_map, Function.comp_def]
-
-theorem take_nil (n : ℕ) : (nil : KSeq X).take n = [] := List.take_nil
-
 theorem hasPrefix_cons {b c : X} {s : KSeq X} {l : List X} :
     (cons b s).HasPrefix ⟨c :: l⟩ ↔ b = c ∧ s.HasPrefix ⟨l⟩ := by
   change (cons b s).take (l.length + 1) = c :: l ↔ _

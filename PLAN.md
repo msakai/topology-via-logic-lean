@@ -103,7 +103,8 @@ Lean と Mathlib は v4.37.1 に固定している。
 |---|---|---|
 | 4.4 | `TopologyViaLogic/Chapter4/Coverage.lean` | 定理4.4.2(C-イデアルのフレームとその普遍性)まで済 |
 | 4.4 | `TopologyViaLogic/Chapter4/Presentation.lean` | 済。`Fr⟨G\|R⟩` は自由フレームの商として定義し、C-イデアルのフレームが対応する表示を持つことを示した |
-| 5.1–5.2 | `TopologyViaLogic/Chapter5/System.lean` | 定義はすべて済。例は 5.1.6 のみ(`Space.lean`) |
+| 5.1–5.2 | `TopologyViaLogic/Chapter5/System.lean` | 定義はすべて済。例5.1.6 は `Space.lean` にある |
+| 5.1–5.2 | `TopologyViaLogic/Chapter5/Examples.lean` | 例5.1.2〜5.1.5 と 5.2.2。プログラムは小さな言語とそのステップ実行で表した。例5.1.4・5.1.5 のフレームは3.7節の準基による表示で定義した |
 | 5.3 | `TopologyViaLogic/Chapter5/Space.lean` | 済。定理5.3.2は非形式的な主張なので対象外 |
 | 5.4 | `TopologyViaLogic/Chapter5/Locale.lean` | 済 |
 | 3.7, 5.4 | `TopologyViaLogic/Chapter5/Kahn.lean` | 定義3.7.5と例5.4.4。任意の記号集合 `X` 上の Kahn 領域の点が、有限・無限の列であることを示した。準基 `sₙ = 0`、`sₙ = 1` による表示は未着手 |
@@ -154,4 +155,4 @@ Lean と Mathlib は v4.37.1 に固定している。
 本文の第12章まで一通り済んだ。主に残っているもの:
 
 - 各章の演習(第7章の演習5と、第10章の演習7〜13・15 の大部分を除く)
-- 4.1〜4.3節の一般の代数理論、例5.1.2〜5.1.5と5.2.2、3.7節の準基による表示
+- 4.1〜4.3節の一般の代数理論、3.7節の Kahn 領域のフレームの準基による表示

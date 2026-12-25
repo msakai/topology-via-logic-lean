@@ -108,6 +108,7 @@ Lean と Mathlib は v4.37.1 に固定している。
 | 5.5 | `TopologyViaLogic/Chapter5/Sober.lean` | 済 |
 | 6.1 | `TopologyViaLogic/Chapter6/Subsystem.lean` | 済。部分空間の位相は、本書の「finest」を「coarsest」と読み替えた(下記) |
 | 6.2 | `TopologyViaLogic/Chapter6/Sublocale.lean` | 済。定理6.2.9の各表示は、それぞれ `Nucleus A` と比較した((ii) は命題6.2.2の形) |
+| 6.3 | `TopologyViaLogic/Chapter6/Sum.lean` | 済。命題6.3.4は任意個の分解に一般化した。相補的な対は添字が `Bool` の場合 |
 | 7.1 | `TopologyViaLogic/Chapter7/Specialization.lean` | 8.2節に必要な定義7.1.1と7.1.4のみ |
 | 8.1 | `TopologyViaLogic/Chapter8/ScottOpenFilter.lean` | 済 |
 | 8.2 | `TopologyViaLogic/Chapter8/HofmannMislove.lean` | 済。定理8.2.6は連言・選言を集合の共通部分・和集合として定式化した。(i) の分配則は集合演算の分配則に帰着するため、独立した定理にはしていない |

@@ -8,6 +8,7 @@ public import TopologyViaLogic.Chapter5.Locale
 public import TopologyViaLogic.Chapter5.Sober
 public import TopologyViaLogic.Chapter6.Subsystem
 public import TopologyViaLogic.Chapter6.Sublocale
+public import TopologyViaLogic.Chapter6.Sum
 public import TopologyViaLogic.Chapter7.Specialization
 public import TopologyViaLogic.Chapter8.ScottOpenFilter
 public import TopologyViaLogic.Chapter8.HofmannMislove

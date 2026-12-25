@@ -107,7 +107,8 @@ Lean と Mathlib は v4.37.1 に固定している。
 | 5.1–5.2 | `TopologyViaLogic/Chapter5/Examples.lean` | 例5.1.2〜5.1.5 と 5.2.2。プログラムは小さな言語とそのステップ実行で表した。例5.1.4・5.1.5 のフレームは3.7節の準基による表示で定義した |
 | 5.3 | `TopologyViaLogic/Chapter5/Space.lean` | 済。定理5.3.2は非形式的な主張なので対象外 |
 | 5.4 | `TopologyViaLogic/Chapter5/Locale.lean` | 済 |
-| 3.7, 5.4 | `TopologyViaLogic/Chapter5/Kahn.lean` | 定義3.7.5と例5.4.4。任意の記号集合 `X` 上の Kahn 領域の点が、有限・無限の列であることを示した。準基 `sₙ = 0`、`sₙ = 1` による表示は未着手 |
+| 3.7, 5.4 | `TopologyViaLogic/Chapter5/Kahn.lean` | 定義3.7.5と例5.4.4。任意の記号集合 `X` 上の Kahn 領域の点が、有限・無限の列であることを示した |
+| 3.7 | `TopologyViaLogic/Chapter5/KahnPresentation.lean` | 済。準基 `sₙ = b` と本書の公理 (*)・(†) が Kahn 領域のフレームを表示することを、任意の記号集合について示した |
 | 5.5 | `TopologyViaLogic/Chapter5/Sober.lean` | 済 |
 | 6.1 | `TopologyViaLogic/Chapter6/Subsystem.lean` | 済。部分空間の位相は、本書の「finest」を「coarsest」と読み替えた(下記) |
 | 6.2 | `TopologyViaLogic/Chapter6/Sublocale.lean` | 済。定理6.2.9の各表示は、それぞれ `Nucleus A` と比較した((ii) は命題6.2.2の形) |
@@ -155,4 +156,4 @@ Lean と Mathlib は v4.37.1 に固定している。
 本文の第12章まで一通り済んだ。主に残っているもの:
 
 - 各章の演習(第7章の演習5と、第10章の演習7〜13・15 の大部分を除く)
-- 4.1〜4.3節の一般の代数理論、3.7節の Kahn 領域のフレームの準基による表示
+- 4.1〜4.3節の一般の代数理論

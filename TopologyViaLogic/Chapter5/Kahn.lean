@@ -11,7 +11,8 @@ public import TopologyViaLogic.Chapter5.Space
 
 The system of finite and infinite sequences over a set `X` of symbols. The bit streams `2*ω` of
 the book are the case of a two-element `X`. The frame is defined concretely, as in Definition
-3.7.5; the presentation by subbasic observations `sₙ = 0`, `sₙ = 1` is not formalized.
+3.7.5; its presentation by subbasic observations `sₙ = 0`, `sₙ = 1` is in
+`TopologyViaLogic.Chapter5.KahnPresentation`.
 -/
 
 @[expose] public section

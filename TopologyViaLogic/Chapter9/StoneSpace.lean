@@ -184,48 +184,76 @@ noncomputable def clopensIso : B ≃o Clopens (spectrum B).pt :=
         ((isStone_spectrum B).isCompactElement_iff.2 ⟨b, hab⟩)
       exact ⟨x, Clopens.ext ha⟩
 
-variable {B C} in
-/-- The continuous map `Spec C → Spec B` given by a homomorphism `B → C`. -/
-def spectrumMap (f : BoundedLatticeHom B C) : Hom (spectrum C) (spectrum B) :=
-  (homLocaleEquiv (Ideal C) (Ideal B)).symm (idealLift ((principalHom C).comp f))
+section SpectrumMap
 
-variable {B C} in
-theorem spectrumMap_Ω_principal (f : BoundedLatticeHom B C) (x : B) :
+variable {K : Type u} [DistribLattice K] [BoundedOrder K]
+  {L : Type v} [DistribLattice L] [BoundedOrder L]
+
+/-- The continuous map `Spec L → Spec K` given by a homomorphism `K → L`. -/
+def spectrumMap (f : BoundedLatticeHom K L) : Hom (spectrum L) (spectrum K) :=
+  (homLocaleEquiv (Ideal L) (Ideal K)).symm (idealLift ((principalHom L).comp f))
+
+theorem spectrumMap_Ω_principal (f : BoundedLatticeHom K L) (x : K) :
     (spectrumMap f).Ω (principal x) = principal (f x) :=
-  idealLift_principal ((principalHom C).comp f) x
+  idealLift_principal ((principalHom L).comp f) x
 
+theorem spectrumMap_id : spectrumMap (.id K) = Hom.id (spectrum K) :=
+  hom_ofFrame_ext (idealHom_ext fun x => spectrumMap_Ω_principal _ x)
+
+theorem spectrumMap_comp {M : Type w} [DistribLattice M] [BoundedOrder M]
+    (g : BoundedLatticeHom L M) (f : BoundedLatticeHom K L) :
+    spectrumMap (g.comp f) = spectrumMap g ⨾ spectrumMap f :=
+  hom_ofFrame_ext <| idealHom_ext fun x => (spectrumMap_Ω_principal _ x).trans <| Eq.symm <|
+    (congrArg (spectrumMap g).Ω (spectrumMap_Ω_principal f x)).trans (spectrumMap_Ω_principal g _)
+
+theorem spectrumMap_injective :
+    Function.Injective (spectrumMap : BoundedLatticeHom K L → Hom (spectrum L) (spectrum K)) := by
+  intro f g h
+  ext x
+  have hx : principal (f x) = principal (g x) := by
+    rw [← spectrumMap_Ω_principal f, ← spectrumMap_Ω_principal g, h]
+  exact le_antisymm (principal_le_principal_iff.1 hx.le) (principal_le_principal_iff.1 hx.ge)
+
+/-- The continuous maps `Spec L → Spec K` that come from homomorphisms `K → L` are those that map
+compact opens to compact opens. -/
+theorem exists_spectrumMap_eq_iff {φ : Hom (spectrum L) (spectrum K)} :
+    (∃ f, spectrumMap f = φ) ↔ ∀ b, IsCompactElement b → IsCompactElement (φ.Ω b) := by
+  constructor
+  · rintro ⟨f, rfl⟩ b hb
+    obtain ⟨x, rfl⟩ := isCompactElement_ideal_iff.1 hb
+    rw [spectrumMap_Ω_principal]
+    exact isCompactElement_principal _
+  · intro H
+    have principal_inj {x y : L} (h : principal x = principal y) : x = y :=
+      le_antisymm (principal_le_principal_iff.1 h.le) (principal_le_principal_iff.1 h.ge)
+    have h (x : K) : ∃ y, principal y = φ.Ω (principal x) :=
+      isCompactElement_ideal_iff.1 (H _ (isCompactElement_principal x))
+    choose f hf using h
+    let ψ : FrameHom (Ideal K) (Ideal L) := φ.Ω
+    have hf (x : K) : principal (f x) = ψ (principal x) := hf x
+    let f' : BoundedLatticeHom K L :=
+      { toFun := f
+        map_sup' := fun x y => principal_inj <| by
+          rw [hf, principal_sup, principal_sup, map_sup, hf, hf]
+        map_inf' := fun x y => principal_inj <| by
+          change _ = principalHom L (f x ⊓ f y)
+          rw [hf, map_inf]
+          change ψ (principalHom K (x ⊓ y)) = principal (f x) ⊓ principal (f y)
+          rw [map_inf, map_inf, hf, hf]
+          rfl
+        map_top' := principal_inj (by rw [hf, principal_top, principal_top, map_top])
+        map_bot' := principal_inj (by rw [hf, principal_bot, principal_bot, map_bot]) }
+    refine ⟨f', hom_ofFrame_ext (idealHom_ext fun x => ?_)⟩
+    exact (spectrumMap_Ω_principal f' x).trans (hf x)
+
+end SpectrumMap
+
+variable {B C} in
 /-- Theorem 9.5.4, second part: homomorphisms `B → C` correspond to continuous maps
 `Spec C → Spec B`. -/
 noncomputable def spectrumHomEquiv : BoundedLatticeHom B C ≃ Hom (spectrum C) (spectrum B) :=
-  have principal_inj {x y : C} (h : principal x = principal y) : x = y :=
-    le_antisymm (principal_le_principal_iff.1 h.le) (principal_le_principal_iff.1 h.ge)
-  .ofBijective spectrumMap <| by
-    constructor
-    · intro f g h
-      ext x
-      apply principal_inj
-      rw [← spectrumMap_Ω_principal f, ← spectrumMap_Ω_principal g, h]
-    · intro φ
-      have h (x : B) : ∃ y, principal y = φ.Ω (principal x) := isCompactElement_ideal_iff.1
-        ((isStone_spectrum C).isCompactElement_map (isStone_spectrum B) φ
-          (isCompactElement_principal x))
-      choose f hf using h
-      let ψ : FrameHom (Ideal B) (Ideal C) := φ.Ω
-      have hf (x : B) : principal (f x) = ψ (principal x) := hf x
-      let f' : BoundedLatticeHom B C :=
-        { toFun := f
-          map_sup' := fun x y => principal_inj <| by
-            rw [hf, principal_sup, principal_sup, map_sup, hf, hf]
-          map_inf' := fun x y => principal_inj <| by
-            change _ = principalHom C (f x ⊓ f y)
-            rw [hf, map_inf]
-            change ψ (principalHom B (x ⊓ y)) = principal (f x) ⊓ principal (f y)
-            rw [map_inf, map_inf, hf, hf]
-            rfl
-          map_top' := principal_inj (by rw [hf, principal_top, principal_top, map_top])
-          map_bot' := principal_inj (by rw [hf, principal_bot, principal_bot, map_bot]) }
-      refine ⟨f', hom_ofFrame_ext (idealHom_ext fun x => ?_)⟩
-      exact (spectrumMap_Ω_principal f' x).trans (hf x)
+  .ofBijective spectrumMap ⟨spectrumMap_injective, fun φ => exists_spectrumMap_eq_iff.2
+    fun _ hb => (isStone_spectrum C).isCompactElement_map (isStone_spectrum B) φ hb⟩
 
 end Representation
 

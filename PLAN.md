@@ -123,10 +123,10 @@ Lean と Mathlib は v4.37.1 に固定している。
 | 8.5 | `TopologyViaLogic/Chapter8/CompactProduct.lean` | 済。定理8.5.8などは、空間でなく系について述べた。無限積の Tychonoff は対象外(本書でも引用のみ) |
 | 8.6 | `TopologyViaLogic/Chapter8/FunctionSpace.lean` | 済。関数空間の点が連続写像であること(定理8.6.2)と、評価写像の連続性(命題8.6.3)。演習は未着手 |
 | 9.1 | `TopologyViaLogic/Chapter9/Algebraic.lean` | 済。`Idl(P)` は Mathlib の `Order.Ideal`、compact 元は `IsCompactElement`(定義が本書と一致)を使った |
-| 9.2 | `TopologyViaLogic/Chapter9/Spectral.lean` | 済。定理9.2.2は3条件の同値として示した。空間については Mathlib の `SpectralSpace` との同値も示した |
-| 9.3 | `TopologyViaLogic/Chapter9/Coprime.lean`、`TopologyViaLogic/Chapter9/StoneDuality.lean` | 済。定理9.3.8は対象の対応と射の全単射として述べ、圏同値としては書いていない。命題9.3.5は本書の「spectral」を「spectral algebraic」に直した(分解の存在に必要) |
-| 9.4 | `TopologyViaLogic/Chapter9/Countability.lean` | 済。定理9.4.2も対象の対応と射の全単射として述べた |
-| 9.5 | `TopologyViaLogic/Chapter9/StoneSpace.lean` | 済。Booleanization は `Spec K` の点集合の部分ブール代数として構成し、普遍性を示した。Lawson 位相は Mathlib のものとの一致も示した。演習は未着手 |
+| 9.2 | `TopologyViaLogic/Chapter9/Spectral.lean` | 済。定理9.2.2は3条件の同値として示した。空間については Mathlib の `SpectralSpace` との同値も示した。spectral locale と分配束の圏の双対性は `TopologyViaLogic/Chapter9/Categories.lean` にあり、射は compact open を保つ写像に限る |
+| 9.3 | `TopologyViaLogic/Chapter9/Coprime.lean`、`TopologyViaLogic/Chapter9/StoneDuality.lean` | 済。定理9.3.8は対象の対応と射の全単射として述べ、圏同値は `TopologyViaLogic/Chapter9/Categories.lean` で示した。命題9.3.5は本書の「spectral」を「spectral algebraic」に直した(分解の存在に必要) |
+| 9.4 | `TopologyViaLogic/Chapter9/Countability.lean` | 済。定理9.4.2も対象の対応と射の全単射として述べ、圏同値(Mathlib の `FinPartOrd` を使用)は `TopologyViaLogic/Chapter9/Categories.lean` で示した |
+| 9.5 | `TopologyViaLogic/Chapter9/StoneSpace.lean`、`TopologyViaLogic/Chapter9/Categories.lean` | 済。定理9.5.4 は圏同値としても述べ、Mathlib の `Profinite` と `BoolAlg` の双対性も導いた。Booleanization は `Spec K` の点集合の部分ブール代数として構成し、普遍性を示した。Lawson 位相は Mathlib のものとの一致も示した。演習は未着手 |
 | 10.2 | `TopologyViaLogic/Chapter10/Basic.lean`、`TopologyViaLogic/Chapter10/Lifting.lean` | 済。`Basic.lean` は章共通の道具(部分フレーム、随伴、点による表示の検証)。10.1節は非形式的な導入なので対象外 |
 | 10.3 | `TopologyViaLogic/Chapter10/Products.lean` | 済 |
 | 10.4 | `TopologyViaLogic/Chapter10/Sums.lean` | 済。普遍性は disjoint sum について示した。coalesced sum は bottom の選択を引数に取る |
@@ -154,4 +154,4 @@ Lean と Mathlib は v4.37.1 に固定している。
 
 - 各章の演習(第7章の演習5と、第10章の演習7〜13・15 の大部分を除く)
 - 4.1〜4.3節の一般の代数理論、例5.1.2〜5.1.5と5.2.2、3.7節の準基による表示
-- 6.4節の反例(空間的でない積)、第9章の双対性の圏同値としての定式化
+- 6.4節の反例(空間的でない積)

@@ -39,3 +39,4 @@ public import TopologyViaLogic.Chapter10.IcdClosed
 public import TopologyViaLogic.Chapter10.DomainEquations
 public import TopologyViaLogic.Chapter11.Orders
 public import TopologyViaLogic.Chapter11.Smyth
+public import TopologyViaLogic.Chapter11.Hoare

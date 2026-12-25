@@ -134,6 +134,7 @@ Lean と Mathlib は v4.37.1 に固定している。
 | 10.7 | `TopologyViaLogic/Chapter10/DomainEquations.lean` | ビット列の方程式と切り詰めの列による記述は済。`D ≅ [D → D]⊥` の bilimit 解と有限近似の図式の(余)極限としての定式化は、本文が概略だけなので扱わない。演習は未着手 |
 | 11.1 | `TopologyViaLogic/Chapter11/Orders.lean` | 済。有限集合の前順序と、そのイデアル完備化を扱う共通の補題も含む |
 | 11.2 | `TopologyViaLogic/Chapter11/Smyth.lean` | 済。定理11.2.2、命題11.2.3、命題11.2.5 は ΩD が coherent であることだけを仮定する(命題11.2.5 では E に仮定は要らない)。命題11.2.4 の束演算は前順序集合での上限・下限として述べた |
+| 11.3 | `TopologyViaLogic/Chapter11/Hoare.lean` | 済。命題11.3.3 は閉集合ではなく (ΩD)ᵒᵖ の分配則として、coprime を使って示した |
 
 4.1〜4.3節は、4.4節で使う定義4.3.3と4.3.4をフレームに限って定式化した。一般の代数理論は扱わない。
 

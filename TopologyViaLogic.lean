@@ -48,3 +48,6 @@ public import TopologyViaLogic.Chapter11.PlotkinHoare
 public import TopologyViaLogic.Chapter12.Pierce
 public import TopologyViaLogic.Chapter12.Quantale
 public import TopologyViaLogic.Chapter12.Zariski
+public import TopologyViaLogic.Chapter12.MatrixIdeal
+public import TopologyViaLogic.Chapter12.FieldSpectrum
+public import TopologyViaLogic.Chapter12.SingularMatrices

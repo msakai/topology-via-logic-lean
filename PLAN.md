@@ -7,7 +7,8 @@ Cambridge University Press, 1989) の内容を Lean 4 と Mathlib で形式化�
 
 - 第3〜9章はほぼ確実に形式化できる。
 - 第10〜11章は重いが、書かれた証明に沿って進められる。
-- 12.3節(Cohn の体スペクトル)は後回し、または対象外とする。
+- 12.3節(Cohn の体スペクトル)は、本書の範囲(行列イデアルの quantale とそのスペクトル)に限れば
+  形式化できる。素な行列イデアルが体への準同型から来るという Cohn の定理は対象外とする。
 
 本書そのものの形式化は、簡単な検索では見つからなかった。関連する先行例:
 
@@ -54,7 +55,7 @@ OCR からの集計なので多少の誤差がある。
 - **定理3.10.3**(ℝ の開集合による直観主義命題論理の完全性): 文献引用のみで証明がない。
 - **定理4.3.6**(有限項の代数理論): 普遍代数の一般論は避け、半束・分配束・フレームに絞る。
 - **10.7節**: 本文は概説で、実質は演習7〜16にある。bilimit を扱うならこの演習が必須。
-- **補題12.3.3**: Cohn の本の補題に依存する。
+- **補題12.3.3**: 本書は Cohn の本の補題を引用する。行・列の基本変形から直接示せた。
 
 ## 4. 設計方針
 
@@ -139,6 +140,7 @@ Lean と Mathlib は v4.37.1 に固定している。
 | 11.5 | `TopologyViaLogic/Chapter11/Lists.lean`、`TopologyViaLogic/Chapter11/ListDomain.lean`、`TopologyViaLogic/Chapter11/PlotkinHoare.lean` | 済。命題11.5.1 は領域方程式の任意の解について示し、解はリストの空間として具体的に構成した。それが bilimit 解であることや spectral algebraic であることは示していない。P_PH が spectral algebraic であることも示した。第11章の演習は未着手 |
 | 12.1 | `TopologyViaLogic/Chapter12/Pierce.lean` | 済。中心冪等元と環の直積分解の対応、E(R) が Pierce スペクトルの clopen 全体と同型であることも示した |
 | 12.2 | `TopologyViaLogic/Chapter12/Quantale.lean`、`TopologyViaLogic/Chapter12/Zariski.lean` | 済。quantale は Mathlib の `IsQuantale`、普遍フレームは合同関係による商。Mathlib の `PrimeSpectrum` と同相であることも示した。冒頭で触れられている Hochster の定理は対象外(本書でも引用のみ) |
+| 12.3 | `TopologyViaLogic/Chapter12/MatrixIdeal.lean`、`TopologyViaLogic/Chapter12/FieldSpectrum.lean`、`TopologyViaLogic/Chapter12/SingularMatrices.lean` | 済。補題12.3.3 は Cohn の本に頼らず、行・列の基本変形から直接示した。体への準同型が素な行列イデアルを与えることも示したが、その逆(Cohn の定理)は本書でも引用のみなので対象外。第12章の演習は未着手 |
 
 4.1〜4.3節は、4.4節で使う定義4.3.3と4.3.4をフレームに限って定式化した。一般の代数理論は扱わない。
 
@@ -148,4 +150,9 @@ Lean と Mathlib は v4.37.1 に固定している。
 22ページの用語(finest は開集合が最も多い)に従えば「coarsest」が正しい。
 命題9.3.5 は D を spectral locale とするが、compact open の coprime 分解が存在するには spectral algebraic が必要である。
 
-次は第12章(環のスペクトル)。
+本文の第12章まで一通り済んだ。主に残っているもの:
+
+- 各章の演習(第7章の演習5を除く)
+- 4.1〜4.3節の一般の代数理論、例5.1.2〜5.1.5と5.2.2、3.7節の準基による表示
+- 6.4節の反例(空間的でない積)、第9章の双対性の圏同値としての定式化
+- 10.7節の bilimit 解と、11.5節のリストの領域がそれに当たること

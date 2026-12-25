@@ -14,5 +14,6 @@ public import TopologyViaLogic.Chapter6.Product
 public import TopologyViaLogic.Chapter6.GeneralProduct
 public import TopologyViaLogic.Chapter7.Specialization
 public import TopologyViaLogic.Chapter7.Disjunction
+public import TopologyViaLogic.Chapter7.Scott
 public import TopologyViaLogic.Chapter8.ScottOpenFilter
 public import TopologyViaLogic.Chapter8.HofmannMislove

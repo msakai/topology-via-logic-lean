@@ -114,6 +114,7 @@ Lean と Mathlib は v4.37.1 に固定している。
 | 6.4 | `TopologyViaLogic/Chapter6/GeneralProduct.lean` | 済。任意の族の積。本書の素描と違い、準基 `(i, a)` で表示した |
 | 7.1 | `TopologyViaLogic/Chapter7/Specialization.lean` | 済。Mathlib の `⤳` とは向きが逆 |
 | 7.2 | `TopologyViaLogic/Chapter7/Disjunction.lean` | 済。命題7.2.2の逆に対する2つの反例を含む |
+| 7.3 | `TopologyViaLogic/Chapter7/Scott.lean` | 済。Mathlib の `Topology.scott` を使い、開集合が本書の定義と一致することを示した。演習5を含む |
 | 8.1 | `TopologyViaLogic/Chapter8/ScottOpenFilter.lean` | 済 |
 | 8.2 | `TopologyViaLogic/Chapter8/HofmannMislove.lean` | 済。定理8.2.6は連言・選言を集合の共通部分・和集合として定式化した。(i) の分配則は集合演算の分配則に帰着するため、独立した定理にはしていない |
 
@@ -124,4 +125,4 @@ Lean と Mathlib は v4.37.1 に固定している。
 本書の誤植と思われる箇所: 定義6.1.1 は部分空間の位相を「包含写像を連続にする finest な位相」とするが、
 22ページの用語(finest は開集合が最も多い)に従えば「coarsest」が正しい。
 
-次は8.3節以降、または第7章(順序としての点、Scott 位相)の残り。
+次は8.3〜8.6節(コンパクト性と実数、ビット列の例、積、局所コンパクト性と関数空間)。

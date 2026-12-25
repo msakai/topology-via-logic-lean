@@ -37,6 +37,8 @@ public import TopologyViaLogic.Chapter10.MubClosure
 public import TopologyViaLogic.Chapter10.StronglyAlgebraic
 public import TopologyViaLogic.Chapter10.IcdClosed
 public import TopologyViaLogic.Chapter10.DomainEquations
+public import TopologyViaLogic.Chapter10.ReflectiveEmbedding
+public import TopologyViaLogic.Chapter10.InverseLimit
 public import TopologyViaLogic.Chapter11.Orders
 public import TopologyViaLogic.Chapter11.Smyth
 public import TopologyViaLogic.Chapter11.Hoare

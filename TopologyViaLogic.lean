@@ -33,3 +33,6 @@ public import TopologyViaLogic.Chapter10.Products
 public import TopologyViaLogic.Chapter10.Sums
 public import TopologyViaLogic.Chapter10.FunctionSpaces
 public import TopologyViaLogic.Chapter10.ScottDomains
+public import TopologyViaLogic.Chapter10.MubClosure
+public import TopologyViaLogic.Chapter10.StronglyAlgebraic
+public import TopologyViaLogic.Chapter10.IcdClosed

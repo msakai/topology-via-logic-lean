@@ -130,6 +130,7 @@ Lean と Mathlib は v4.37.1 に固定している。
 | 10.3 | `TopologyViaLogic/Chapter10/Products.lean` | 済 |
 | 10.4 | `TopologyViaLogic/Chapter10/Sums.lean` | 済。普遍性は disjoint sum について示した。coalesced sum は bottom の選択を引数に取る |
 | 10.5 | `TopologyViaLogic/Chapter10/FunctionSpaces.lean`、`TopologyViaLogic/Chapter10/ScottDomains.lean` | 済。例10.5.2 は10.7節のファイルにある。積・持ち上げ・coalesced sum・関数空間で閉じることも示した(冪領域は第11章) |
+| 10.6 | `TopologyViaLogic/Chapter10/MubClosure.lean`、`TopologyViaLogic/Chapter10/StronglyAlgebraic.lean`、`TopologyViaLogic/Chapter10/IcdClosed.lean` | 済。定理10.6.7 は補題10.6.6 からではなく点の側(階段関数)で示し、命題10.6.3 の König の補題は昇鎖条件による帰納法に置き換えた。補題10.6.6、表示、coprime の記述は別に示した |
 
 4.1〜4.3節は、4.4節で使う定義4.3.3と4.3.4をフレームに限って定式化した。一般の代数理論は扱わない。
 

@@ -113,6 +113,7 @@ Lean と Mathlib は v4.37.1 に固定している。
 | 6.4 | `TopologyViaLogic/Chapter6/Product.lean` | 済。積空間 `X × Y` が `Spat` で得られることも示した。反例(空間的でない積)は対象外 |
 | 6.4 | `TopologyViaLogic/Chapter6/GeneralProduct.lean` | 済。任意の族の積。本書の素描と違い、準基 `(i, a)` で表示した |
 | 7.1 | `TopologyViaLogic/Chapter7/Specialization.lean` | 済。Mathlib の `⤳` とは向きが逆 |
+| 7.2 | `TopologyViaLogic/Chapter7/Disjunction.lean` | 済。命題7.2.2の逆に対する2つの反例を含む |
 | 8.1 | `TopologyViaLogic/Chapter8/ScottOpenFilter.lean` | 済 |
 | 8.2 | `TopologyViaLogic/Chapter8/HofmannMislove.lean` | 済。定理8.2.6は連言・選言を集合の共通部分・和集合として定式化した。(i) の分配則は集合演算の分配則に帰着するため、独立した定理にはしていない |
 

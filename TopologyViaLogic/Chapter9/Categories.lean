@@ -63,8 +63,8 @@ instance : localicToLocale.{u}.Faithful where
 
 instance : localicToLocale.{u}.Full where
   map_surjective {_ E} φ :=
-    ⟨ObjectProperty.homMk (E.property.homOfFrameHom φ.unop.hom), Quiver.Hom.unop_inj <|
-      Frm.hom_ext <| DFunLike.ext _ _ fun a => E.property.homOfFrameHom_Ω φ.unop.hom a⟩
+    ⟨ObjectProperty.homMk (E.property.homOf φ.unop.hom), Quiver.Hom.unop_inj <|
+      Frm.hom_ext <| DFunLike.ext _ _ fun a => E.property.homOf_Ω φ.unop.hom a⟩
 
 instance : localicToLocale.{u}.EssSurj where
   mem_essImage A := ⟨⟨ofFrame A.unop, isLocalic_ofFrame _⟩, ⟨Iso.refl _⟩⟩

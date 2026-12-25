@@ -43,20 +43,7 @@ attribute [local instance] specPreorder
 
 section PointsSide
 
-/-- Equal topologies give homeomorphic systems. -/
-def homeoOfTopologyEq {X : Type u} {t t' : TopologicalSpace X} (h : t = t') :
-    Homeo (@ofSpace X t) (@ofSpace X t') := by
-  subst h
-  exact .refl _
-
 variable {D : TopSystem.{u, v}}
-
-/-- A spatial system is its own spatialization. -/
-noncomputable def IsSpatial.homeoSpat (hD : D.IsSpatial) : Homeo D D.spat :=
-  (Homeo.ofBijective D.spatMap Function.bijective_id
-    ⟨fun _ _ hab => hD.ext fun x =>
-      Iff.of_eq (congrArg (fun U : D.spat.Ω => D.spat.sat x U) hab),
-      D.spatMap_Ω_surjective⟩).symm
 
 /-- The points of a localic system form a dcpo. -/
 theorem IsLocalic.isDcpo_pt (hD : D.IsLocalic) : IsDcpo D.pt := fun _ hne hd =>
@@ -371,13 +358,6 @@ theorem isSpectralAlgebraic_ideal {P : Type u} [PartialOrder P] (h : TwoThirdsSF
 end ScottSide
 
 section Duality
-
-/-- The points of a localic system, partially ordered by specialization. -/
-abbrev IsLocalic.specPartialOrder {D : TopSystem.{u, v}} (hD : D.IsLocalic) :
-    PartialOrder D.pt where
-  __ := D.specPreorder
-  le_antisymm _ _ h h' := (isLocalic_iff_bijective.1 hD).1
-    (DFunLike.ext _ _ fun a => propext ⟨h a, h' a⟩)
 
 /-- Theorem 9.3.8, Stone duality for spectral algebraic locales, on objects: they are precisely
 the algebraic dcpos with the 2/3 SFP property under their Scott topologies. (In the other

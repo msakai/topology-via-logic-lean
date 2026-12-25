@@ -112,10 +112,6 @@ theorem IsSpatial.isCompletelyCoprime (hD : D.IsSpatial) {p : D.Ω} {x : D.pt}
   obtain ⟨s, hs, hxs⟩ := (sat_sSup S).1 (sat_mono hS ((h x).2 (.refl x)))
   exact ⟨s, hs, hD.le_of_forall_sat fun y hy => (h y).1 hy s hxs⟩
 
-theorem IsSpatial.exists_sat (hD : D.IsSpatial) {a : D.Ω} (ha : a ≠ ⊥) : ∃ x, D.sat x a := by
-  by_contra! h
-  exact ha (le_bot_iff.1 (hD.le_of_forall_sat fun x hx => (h x hx).elim))
-
 /-- Definition 10.5.5: Scott domains, in the localic form of Theorem 10.5.4 (ii). -/
 structure IsScottDomain (D : TopSystem.{u, v}) : Prop extends D.IsSpectralAlgebraic where
   coprime_inf : ∀ T : Finset D.Ω, (∀ p ∈ T, IsCompletelyCoprime p) →
@@ -169,22 +165,19 @@ theorem isScottDomain_scottSystem {X : Type u} [PartialOrder X] (hX : IsAlgebrai
     (h : IsBoundedComplete X) : (scottSystem X).IsScottDomain :=
   (hX.isSpectralAlgebraic h.twoThirdsSFP).isScottDomain_iff.2 (h.orderIso (scottIso X))
 
-theorem Homeo.inv_hom_pt (h : Homeo D E) (x : D.pt) : h.inv.pt (h.hom.pt x) = x :=
-  congrFun (congrArg Hom.pt h.hom_inv) x
-
 theorem IsScottDomain.of_homeo (hE : E.IsScottDomain) (h : Homeo D E)
     (hD : D.IsSpectralAlgebraic) : D.IsScottDomain := by
   refine hD.isScottDomain_iff.2 fun S ⟨u, hu⟩ => ?_
   obtain ⟨y, hy⟩ := hE.isBoundedComplete (h.hom.pt '' S) ⟨h.hom.pt u, by
     rintro _ ⟨x, hx, rfl⟩
-    exact h.hom.map_spec (hu hx)⟩
+    exact h.hom.spec_pt (hu hx)⟩
   refine ⟨h.inv.pt y, fun x hx => ?_, fun z hz => ?_⟩
-  · have := h.inv.map_spec (hy.1 ⟨x, hx, rfl⟩)
-    rwa [h.inv_hom_pt] at this
-  · have := h.inv.map_spec (hy.2 (by
+  · have := h.inv.spec_pt (hy.1 ⟨x, hx, rfl⟩)
+    rwa [h.inv_pt_hom_pt] at this
+  · have := h.inv.spec_pt (hy.2 (by
       rintro _ ⟨x, hx, rfl⟩
-      exact h.hom.map_spec (hz hx)) : E.Spec y (h.hom.pt z))
-    rwa [h.inv_hom_pt] at this
+      exact h.hom.spec_pt (hz hx)) : E.Spec y (h.hom.pt z))
+    rwa [h.inv_pt_hom_pt] at this
 
 /-- Theorem 10.5.4: the Scott domains are precisely the bounded complete algebraic dcpos with their
 Scott topologies. -/
@@ -324,7 +317,7 @@ theorem IsConsistent.exists_least (hD : D.IsSpectralAlgebraic) (hE : E.IsScottDo
   · intro h y
     refine (hE.localic.coprimePoint_spec_iff (hS y)).2 (sat_inf_iff.2 fun g hg => ?_)
     obtain ⟨h1, h2⟩ := Finset.mem_filter.1 hg
-    exact f.map_spec h2 _ (h g h1)
+    exact f.spec_pt h2 _ (h g h1)
   · intro h g hg
     refine h g.1.1 _ ((hE.localic.sat_coprimePoint (hS g.1.1)).2 ?_)
     exact Finset.inf_le (s := S g.1.1) (f := fun g => g.2.1)
@@ -378,7 +371,7 @@ theorem IsScottDomain.funSpace_aux (hD : D.IsSpectralAlgebraic) (hE : E.IsScottD
       push Not at hc
       obtain ⟨I, hI, ⟨y, hy⟩, h⟩ := hc
       have : E.sat (f.pt y) (I.inf fun g => g.2.1) := sat_inf_iff.2 fun g hg =>
-        f.map_spec (hy g hg) _ (sat_inf_iff.1 hf g (hI hg))
+        f.spec_pt (hy g hg) _ (sat_inf_iff.1 hf g (hI hg))
       rw [h] at this
       exact (not_sat_bot this).elim
 

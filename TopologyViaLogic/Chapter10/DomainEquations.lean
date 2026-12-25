@@ -26,58 +26,6 @@ variable {X : Type u} {Y : Type v}
 
 namespace KSeq
 
-theorem hasPrefix_cons {b c : X} {s : KSeq X} {l : List X} :
-    (cons b s).HasPrefix ⟨c :: l⟩ ↔ b = c ∧ s.HasPrefix ⟨l⟩ := by
-  change (cons b s).take (l.length + 1) = c :: l ↔ _
-  rw [take_succ_cons, List.cons.injEq]
-  exact Iff.rfl
-
-theorem not_hasPrefix_nil {c : X} {l : List X} : ¬ (nil : KSeq X).HasPrefix ⟨c :: l⟩ := fun h => by
-  have := (take_nil (X := X) _).symm.trans h
-  exact List.cons_ne_nil _ _ this.symm
-
-theorem eq_nil_or_cons (s : KSeq X) : s = nil ∨ ∃ b t, s = cons b t := by
-  cases s with
-  | fin l =>
-    cases l with
-    | nil => exact .inl rfl
-    | cons b l => exact .inr ⟨b, fin l, rfl⟩
-  | inf f =>
-    refine .inr ⟨f 0, inf fun n => f (n + 1), congrArg inf (funext fun n => ?_)⟩
-    cases n <;> rfl
-
-theorem nil_le (s : KSeq X) : nil ≤ s := fin_le_iff.2 s.hasPrefix_nil
-
-theorem not_cons_le_nil {b : X} {s : KSeq X} : ¬ cons b s ≤ nil := fun h =>
-  not_hasPrefix_nil (le_iff.1 h ⟨[b]⟩ (hasPrefix_cons.2 ⟨rfl, s.hasPrefix_nil⟩))
-
-theorem cons_le_cons_iff {b c : X} {s t : KSeq X} : cons b s ≤ cons c t ↔ b = c ∧ s ≤ t := by
-  constructor
-  · intro h
-    have key (l : List X) (hl : s.HasPrefix ⟨l⟩) : c = b ∧ t.HasPrefix ⟨l⟩ :=
-      hasPrefix_cons.1 (le_iff.1 h ⟨b :: l⟩ (hasPrefix_cons.2 ⟨rfl, hl⟩))
-    exact ⟨(key [] s.hasPrefix_nil).1.symm, le_iff.2 fun l hl => (key l.list hl).2⟩
-  · rintro ⟨rfl, h⟩
-    refine le_iff.2 fun ⟨l⟩ hl => ?_
-    cases l with
-    | nil => exact hasPrefix_nil _
-    | cons c l =>
-      obtain ⟨rfl, hl'⟩ := hasPrefix_cons.1 hl
-      exact hasPrefix_cons.2 ⟨rfl, le_iff.1 h ⟨l⟩ hl'⟩
-
-theorem cons_injective {b c : X} {s t : KSeq X} (h : cons b s = cons c t) : b = c ∧ s = t :=
-  ⟨(cons_le_cons_iff.1 h.le).1, (cons_le_cons_iff.1 h.le).2.antisymm (cons_le_cons_iff.1 h.ge).2⟩
-
-theorem cons_le_iff {b : X} {s t : KSeq X} : cons b s ≤ t ↔ ∃ t', t = cons b t' ∧ s ≤ t' := by
-  constructor
-  · intro h
-    rcases t.eq_nil_or_cons with rfl | ⟨c, t', rfl⟩
-    · exact (not_cons_le_nil h).elim
-    · obtain ⟨rfl, h'⟩ := cons_le_cons_iff.1 h
-      exact ⟨t', rfl, h'⟩
-  · rintro ⟨t', rfl, h⟩
-    exact cons_le_cons_iff.2 ⟨rfl, h⟩
-
 /-- `unfold`: a sequence is either empty, or a symbol followed by a sequence. -/
 def uncons : KSeq X → Option (X × KSeq X)
   | fin [] => none
@@ -106,19 +54,6 @@ theorem uncons_ofOption (p : Option (X × KSeq X)) : uncons (ofOption p) = p := 
   · exact uncons_cons b s
 
 /-! ### Truncations -/
-
-theorem length_take_le (s : KSeq X) (n : ℕ) : (s.take n).length ≤ n := by
-  cases s with
-  | fin l => exact List.length_take_le n l
-  | inf f => simp [take]
-
-theorem take_zero (s : KSeq X) : s.take 0 = [] :=
-  List.length_eq_zero_iff.1 (Nat.le_zero.1 (s.length_take_le 0))
-
-theorem ext_take {s t : KSeq X} (h : ∀ n, s.take n = t.take n) : s = t := by
-  refine le_antisymm (le_iff.2 fun l hl => ?_) (le_iff.2 fun l hl => ?_)
-  · exact (h _).symm.trans hl
-  · exact (h _).trans hl
 
 /-- The limit construction of the domain: a sequence is given by its truncations `s|n`, and every
 sequence of lists `tₙ` of length at most `n` with `tₙ₊₁|n = tₙ` arises in this way. -/
@@ -242,12 +177,6 @@ noncomputable def unfold : Hom (kahn X) (streamFunctor X (kahn X)) :=
 noncomputable def fold : Hom (streamFunctor X (kahn X)) (kahn X) :=
   homOfSpatial (isSpatial_streamFunctor isSpatial_kahn) KSeq.ofOption
     (fun a => (exists_fold_open a).choose) fun p a => (exists_fold_open a).choose_spec p
-
-/-- For maps out of a spatial system, the points part determines the map. -/
-theorem IsSpatial.hom_ext {D : TopSystem.{u, v}} {E : TopSystem.{u₁, v₁}} (hD : D.IsSpatial)
-    {f g : Hom D E} (h : ∀ x, f.pt x = g.pt x) : f = g :=
-  Hom.ext (funext h) (DFunLike.ext _ _ fun b => hD.ext fun x => by
-    rw [f.sat_iff, g.sat_iff, h])
 
 variable (X) in
 /-- Section 10.7: the Kahn domain solves the domain equation `D ≅ (X × D)⊥`. -/

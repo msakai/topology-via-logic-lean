@@ -102,18 +102,6 @@ section Relations
 
 variable {G : Type u₁} {R R' : FreeFrame G → FreeFrame G → Prop} {γ : G → A}
 
-theorem FreeFrame.lift_comp (f : FrameHom A B) (γ : G → A) (a : FreeFrame G) :
-    lift (f ∘ γ) a = f (lift γ a) :=
-  DFunLike.congr_fun (hom_ext (h := lift (f ∘ γ)) (k := f.comp (lift γ)) fun g => by
-    rw [FrameHom.comp_apply, lift_of, lift_of]; rfl) a
-
-theorem IsPresentedBy.exists_lift_eq (hγ : IsPresentedBy R γ) (a : A) :
-    ∃ x, FreeFrame.lift γ x = a := by
-  obtain ⟨hv, hb⟩ := hγ
-  obtain ⟨y, rfl⟩ := hb.2 a
-  obtain ⟨x, rfl⟩ := Fr.mk_surjective y
-  exact ⟨x, (Fr.lift_mk γ hv x).symm⟩
-
 /-- The set of all relations holding between the generators `γ`. -/
 def completeRel (γ : G → A) (a b : FreeFrame G) : Prop := FreeFrame.lift γ a ≤ FreeFrame.lift γ b
 
@@ -188,19 +176,12 @@ end Relations
 
 section Nuclei
 
-theorem le_kerNucleus_iff {f : FrameHom A B} {a b : A} : a ≤ kerNucleus f b ↔ f a ≤ f b :=
-  ⟨fun h => (OrderHomClass.mono f h).trans (map_kerNucleus f b).le, fun h => le_sSup h⟩
-
 /-- `f a = f b` iff the nucleus of `f` identifies `a` and `b`. -/
 theorem kerNucleus_eq_iff {f : FrameHom A B} {a b : A} :
     kerNucleus f a = kerNucleus f b ↔ f a = f b := by
   refine ⟨fun h => ?_, fun h => ?_⟩
   · rw [← map_kerNucleus f a, h, map_kerNucleus]
   · exact eq_of_forall_le_iff fun c => by rw [le_kerNucleus_iff, le_kerNucleus_iff, h]
-
-/-- The nucleus of `f` takes `a` to the join of its congruence class. -/
-theorem kerNucleus_apply (f : FrameHom A B) (a : A) : kerNucleus f a = sSup {x | f x = f a} :=
-  le_antisymm (le_sSup (map_kerNucleus f a)) (sSup_le_sSup fun _ hx => le_of_eq hx)
 
 /-- Proposition 6.2.6. -/
 theorem imageLE_iff_kerNucleus_le {f : FrameHom A B} (hf : Function.Surjective f)

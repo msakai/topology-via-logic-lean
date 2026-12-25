@@ -23,34 +23,6 @@ namespace TopologyViaLogic.TopSystem
 variable {D : TopSystem.{u, v}} {E : TopSystem.{u₁, v₁}} {F : TopSystem.{u₂, v₂}}
   {G : TopSystem.{u₃, v₃}}
 
-section Homs
-
-/-- A continuous map into a localic system is determined by its action on the opens. -/
-theorem IsLocalic.hom_ext (hE : E.IsLocalic) {f g : Hom D E} (h : ∀ b, f.Ω b = g.Ω b) : f = g :=
-  Hom.ext (funext fun x => (isLocalic_iff_bijective.1 hE).1 (DFunLike.ext _ _ fun b => propext <|
-    (f.sat_iff x b).symm.trans ((by rw [h b]) : _ ↔ _) |>.trans (g.sat_iff x b)))
-    (FrameHom.ext h)
-
-/-- The order on the continuous maps into a localic system is antisymmetric. -/
-theorem IsLocalic.hom_antisymm (hE : E.IsLocalic) {f g : Hom D E} (h : f ≤ g) (h' : g ≤ f) :
-    f = g := hE.hom_ext fun b => (h b).antisymm (h' b)
-
-/-- A frame homomorphism gives a continuous map into a localic system. -/
-noncomputable def IsLocalic.homOf (hE : E.IsLocalic) (φ : FrameHom E.Ω D.Ω) : Hom D E :=
-  (homFrameEquiv D E.Ω).symm φ ⨾ hE.homeoLoc.inv
-
-theorem IsLocalic.homOf_Ω (hE : E.IsLocalic) (φ : FrameHom E.Ω D.Ω) (b : E.Ω) :
-    (hE.homOf φ).Ω b = φ b := congrArg φ (hE.homeoLoc.hom_Ω_inv_Ω b)
-
-theorem Hom.andThen_mono {f f' : Hom D E} {g g' : Hom E F} (hf : f ≤ f') (hg : g ≤ g') :
-    f ⨾ g ≤ f' ⨾ g' := fun b =>
-  (OrderHomClass.mono f.Ω (hg b)).trans (hf (g'.Ω b))
-
-theorem Hom.spec_of_le {f g : Hom D E} (h : f ≤ g) (x : D.pt) : E.Spec (f.pt x) (g.pt x) :=
-  fun b hb => (g.sat_iff x b).1 (sat_mono (h b) ((f.sat_iff x b).2 hb))
-
-end Homs
-
 section HomJoin
 
 variable {ι : Type w}

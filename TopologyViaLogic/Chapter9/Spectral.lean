@@ -37,14 +37,6 @@ theorem isCompactElement_orderIso_iff (e : A ≃o B) {a : A} :
     IsCompactElement (e a) ↔ IsCompactElement a :=
   ⟨fun h => by simpa using h.orderIso e.symm, fun h => h.orderIso e⟩
 
-/-- An order isomorphism of frames, as a frame homomorphism. -/
-def frameHomOfOrderIso {A : Type u} {B : Type v} [Frame A] [Frame B] (e : A ≃o B) :
-    FrameHom A B where
-  toFun := e
-  map_inf' := e.map_inf
-  map_top' := e.map_top
-  map_sSup' S := by rw [e.map_sSup, sSup_image]
-
 @[simp] theorem frameHomOfOrderIso_apply {A : Type u} {B : Type v} [Frame A] [Frame B]
     (e : A ≃o B) (a : A) : frameHomOfOrderIso e a = e a := rfl
 
@@ -395,28 +387,6 @@ def spectrumPointEquiv (K : Type u) [DistribLattice K] [BoundedOrder K] :
     BoundedLatticeHom K Prop ≃ (spectrum K).pt := idealHomEquiv K Prop
 
 variable {D : TopSystem.{u, v}}
-
-/-- The frame part of a homeomorphism is an order isomorphism. -/
-def Homeo.orderIso {E : TopSystem.{w, v₁}} (h : Homeo D E) : E.Ω ≃o D.Ω where
-  toFun := h.hom.Ω
-  invFun := h.inv.Ω
-  left_inv := h.inv_Ω_hom_Ω
-  right_inv := h.hom_Ω_inv_Ω
-  map_rel_iff' {a b} := ⟨fun hab => by
-    simpa using (OrderHomClass.mono h.inv.Ω hab : h.inv.Ω (h.hom.Ω a) ≤ h.inv.Ω (h.hom.Ω b)),
-    fun hab => OrderHomClass.mono h.hom.Ω hab⟩
-
-/-- Isomorphic frames give homeomorphic locales. -/
-def homeoOfOrderIso {A : Type u} {B : Type v} [Frame A] [Frame B] (e : A ≃o B) :
-    Homeo (ofFrame A) (ofFrame B) where
-  hom := (homLocaleEquiv A B).symm (frameHomOfOrderIso e.symm)
-  inv := (homLocaleEquiv B A).symm (frameHomOfOrderIso e)
-  hom_inv := hom_ofFrame_ext (by ext a; exact e.symm_apply_apply a)
-  inv_hom := hom_ofFrame_ext (by ext a; exact e.apply_symm_apply a)
-
-/-- A localic system is homeomorphic to the locale of its frame. -/
-noncomputable def IsLocalic.homeoLoc (hD : D.IsLocalic) : Homeo D (ofFrame D.Ω) :=
-  .ofBijective (D.locMap) (isLocalic_iff_bijective.1 hD) Function.bijective_id
 
 /-- Definition 9.2.3: `D` is spectral iff it is homeomorphic to `Spec KΩD`. -/
 noncomputable def IsSpectral.homeoSpectrum (hD : D.IsSpectral) :

@@ -17,6 +17,14 @@ universe u v u₁ v₁
 
 namespace TopologyViaLogic
 
+/-- An order isomorphism of frames, as a frame homomorphism. -/
+def frameHomOfOrderIso {A : Type v} {B : Type v₁} [Frame A] [Frame B] (e : A ≃o B) :
+    FrameHom A B where
+  toFun := e
+  map_inf' := e.map_inf
+  map_top' := e.map_top
+  map_sSup' S := by rw [e.map_sSup, sSup_image]
+
 namespace TopSystem
 
 /-- Definition 5.4.1. The locale corresponding to a frame, as a topological system whose
@@ -81,6 +89,34 @@ theorem isLocalic_iff_bijective : D.IsLocalic ↔ Function.Bijective D.sat := by
       change φ (h.hom.Ω (h.inv.Ω a)) ↔ φ a
       rw [h.hom_Ω_inv_Ω]
   · exact fun h => ⟨D.Ω, _, ⟨Homeo.ofBijective D.locMap h Function.bijective_id⟩⟩
+
+/-- Isomorphic frames give homeomorphic locales. -/
+def homeoOfOrderIso {A : Type u} {B : Type v₁} [Frame A] [Frame B] (e : A ≃o B) :
+    Homeo (ofFrame A) (ofFrame B) where
+  hom := (homLocaleEquiv A B).symm (frameHomOfOrderIso e.symm)
+  inv := (homLocaleEquiv B A).symm (frameHomOfOrderIso e)
+  hom_inv := hom_ofFrame_ext (by ext a; exact e.symm_apply_apply a)
+  inv_hom := hom_ofFrame_ext (by ext a; exact e.apply_symm_apply a)
+
+/-- A localic system is homeomorphic to the locale of its frame. -/
+noncomputable def IsLocalic.homeoLoc (hD : D.IsLocalic) : Homeo D (ofFrame D.Ω) :=
+  .ofBijective (D.locMap) (isLocalic_iff_bijective.1 hD) Function.bijective_id
+
+/-- A continuous map into a localic system is determined by its action on the opens. -/
+theorem IsLocalic.hom_ext {E : TopSystem.{u₁, v₁}} (hE : E.IsLocalic)
+    {f g : Hom D E} (h : ∀ b, f.Ω b = g.Ω b) : f = g :=
+  Hom.ext (funext fun x => (isLocalic_iff_bijective.1 hE).1 (DFunLike.ext _ _ fun b => propext <|
+    (f.sat_iff x b).symm.trans ((by rw [h b]) : _ ↔ _) |>.trans (g.sat_iff x b)))
+    (FrameHom.ext h)
+
+/-- A frame homomorphism gives a continuous map into a localic system. -/
+noncomputable def IsLocalic.homOf {E : TopSystem.{u₁, v₁}} (hE : E.IsLocalic)
+    (φ : FrameHom E.Ω D.Ω) : Hom D E :=
+  (homFrameEquiv D E.Ω).symm φ ⨾ hE.homeoLoc.inv
+
+theorem IsLocalic.homOf_Ω {E : TopSystem.{u₁, v₁}} (hE : E.IsLocalic)
+    (φ : FrameHom E.Ω D.Ω) (b : E.Ω) :
+    (hE.homOf φ).Ω b = φ b := congrArg φ (hE.homeoLoc.hom_Ω_inv_Ω b)
 
 end TopSystem
 

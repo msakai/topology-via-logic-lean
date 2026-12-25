@@ -140,12 +140,6 @@ section Localic
 
 variable {G : Type w} {R : FreeFrame G → FreeFrame G → Prop} {γ : G → D.Ω}
 
-theorem sat_inf_iff {T : Finset G} {x : D.pt} : D.sat x (T.inf γ) ↔ ∀ g ∈ T, D.sat x (γ g) := by
-  classical
-  induction T using Finset.induction_on with
-  | empty => exact iff_of_true sat_top (by simp)
-  | insert g T _ ih => rw [Finset.inf_insert, sat_inf, ih, Finset.forall_mem_insert]
-
 /-- A system with a presentation is localic if its points are the models of the relations. -/
 theorem isLocalic_of_points (hγ : IsPresentedBy R γ)
     (hinj : ∀ x y : D.pt, (∀ g, D.sat x (γ g) ↔ D.sat y (γ g)) → x = y)
@@ -171,9 +165,6 @@ theorem isLocalic_of_points (hγ : IsPresentedBy R γ)
   exact Finset.inf_congr rfl fun g _ => propext (hx g)
 
 end Localic
-
-theorem Hom.map_spec (f : Hom D E) {x y : D.pt} (h : D.Spec x y) : E.Spec (f.pt x) (f.pt y) :=
-  fun b hb => (f.sat_iff y b).1 (h _ ((f.sat_iff x b).2 hb))
 
 /-- The constant map with value `y`. -/
 def constHom (hD : D.IsSpatial) (y : E.pt) : Hom D E :=
@@ -371,7 +362,7 @@ theorem isPresentedBy_funSpace : haveI := hE.coherent
       exists_funSpaceGen_le hD hE hf
   rintro f _ _ (⟨x, y, b, hxy⟩ | ⟨x, h⟩ | x)
   · rw [FreeFrame.lift_of, FreeFrame.lift_of]
-    exact fun h => f.map_spec hxy _ h
+    exact fun h => f.spec_pt hxy _ h
   · exact sat_validates (ι := fun b => (x, b)) (x := f.pt x.1) (fun _ => Iff.rfl) _ _ h
   · rw [FreeFrame.lift_of]
     exact fun _ => sat_top (D := E)

@@ -46,6 +46,13 @@ abbrev specPreorder (D : TopSystem.{u, v}) : Preorder D.pt where
   le_refl := .refl
   le_trans _ _ _ := .trans
 
+/-- The points of a localic system, partially ordered by specialization. -/
+abbrev IsLocalic.specPartialOrder {D : TopSystem.{u, v}} (hD : D.IsLocalic) :
+    PartialOrder D.pt where
+  __ := D.specPreorder
+  le_antisymm _ _ h h' := (isLocalic_iff_bijective.1 hD).1
+    (DFunLike.ext _ _ fun a => propext ⟨h a, h' a⟩)
+
 /-- `x` is the disjunction of the points in `S`. -/
 def IsDisjunction (D : TopSystem.{u, v}) (S : Set D.pt) (x : D.pt) : Prop :=
   ∀ a, D.sat x a ↔ ∃ y ∈ S, D.sat y a

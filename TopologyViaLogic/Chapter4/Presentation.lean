@@ -104,6 +104,17 @@ def lift (φ : G → B) : FrameHom (FreeFrame G) B where
   rw [eq_iSup a]
   simp only [map_iSup, map_finset_inf, this]
 
+theorem lift_comp {A : Type w} [Frame A] (f : FrameHom B A) (γ : G → B) (a : FreeFrame G) :
+    lift (f ∘ γ) a = f (lift γ a) :=
+  DFunLike.congr_fun (hom_ext (h := lift (f ∘ γ)) (k := f.comp (lift γ)) fun g => by
+    rw [FrameHom.comp_apply, lift_of, lift_of]; rfl) a
+
+theorem lift_eq_sSup {A : Type v} [Frame A] (γ : G → A) (c : FreeFrame G) :
+    ∃ 𝒮 : Set (Finset G), lift γ c = sSup ((fun T => T.inf γ) '' 𝒮) :=
+  ⟨{s | OrderDual.toDual s ∈ c.toLowerSet}, by
+    rw [sSup_image, iSup_subtype']
+    rfl⟩
+
 end FreeFrame
 
 section Kernel
@@ -144,6 +155,13 @@ theorem map_relNucleus {R : A → A → Prop} {f : FrameHom A B} (h : ∀ a b, R
   have hle : relNucleus R ≤ kerNucleus f := sInf_le fun a b r => le_sSup (h a b r)
   exact le_antisymm ((OrderHomClass.mono f (hle a)).trans (map_kerNucleus f a).le)
     (OrderHomClass.mono f (relNucleus R).le_apply)
+
+theorem le_kerNucleus_iff {f : FrameHom A B} {a b : A} : a ≤ kerNucleus f b ↔ f a ≤ f b :=
+  ⟨fun h => (OrderHomClass.mono f h).trans (map_kerNucleus f b).le, fun h => le_sSup h⟩
+
+/-- The nucleus of `f` takes `a` to the join of its congruence class. -/
+theorem kerNucleus_apply (f : FrameHom A B) (a : A) : kerNucleus f a = sSup {x | f x = f a} :=
+  le_antisymm (le_sSup (map_kerNucleus f a)) (sSup_le_sSup fun _ hx => le_of_eq hx)
 
 end Kernel
 
@@ -241,6 +259,14 @@ def homEquiv (R : FreeFrame G → FreeFrame G → Prop) (B : Type v) [Frame B] :
   left_inv f := hom_ext fun g => lift_of _ _ g
   right_inv φ := Subtype.ext (funext fun g => lift_of _ _ g)
 
+/-- An inequality between homomorphisms out of `Fr⟨G | R⟩` can be checked on generators. -/
+theorem le_of_forall_of_le {h k : FrameHom (Fr R) B} (H : ∀ g, h (Fr.of R g) ≤ k (Fr.of R g))
+    (x : Fr R) : h x ≤ k x := by
+  obtain ⟨a, rfl⟩ := Fr.mk_surjective x
+  rw [FreeFrame.eq_iSup a]
+  simp only [map_iSup, map_finset_inf]
+  exact iSup_mono fun s => Finset.inf_mono_fun fun g _ => H g
+
 end Fr
 
 /-- Definition 4.3.4, for frames. `A` is presented by `⟨G | R⟩` via `γ` if `γ` validates the
@@ -273,6 +299,19 @@ theorem IsPresentedBy.existsUnique_lift (hγ : IsPresentedBy R γ) (φ : G → B
     refine FrameHom.ext fun a => ?_
     rw [FrameHom.comp_apply, ← this, FrameHom.comp_apply]
     exact congrArg f (he a).symm
+
+theorem IsPresentedBy.exists_lift_eq (hγ : IsPresentedBy R γ) (a : A) :
+    ∃ x, FreeFrame.lift γ x = a := by
+  obtain ⟨hv, hb⟩ := hγ
+  obtain ⟨y, rfl⟩ := hb.2 a
+  obtain ⟨x, rfl⟩ := Fr.mk_surjective y
+  exact ⟨x, (Fr.lift_mk γ hv x).symm⟩
+
+theorem isPresentedBy_of (R : FreeFrame G → FreeFrame G → Prop) : IsPresentedBy R (Fr.of R) :=
+  ⟨Fr.validates_of, by
+    have : Fr.lift (Fr.of R) Fr.validates_of = FrameHom.id _ := Fr.hom_ext fun g => Fr.lift_of _ _ g
+    rw [this]
+    exact Function.bijective_id⟩
 
 end Universal
 

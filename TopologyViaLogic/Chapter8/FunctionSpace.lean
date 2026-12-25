@@ -17,7 +17,7 @@ spatialization is the function space with the compact-open topology.
 
 open Order TopologicalSpace
 
-universe u v u₁ v₁ w
+universe u v u₁ v₁ u₂ v₂ w
 
 namespace TopologyViaLogic
 
@@ -27,15 +27,6 @@ theorem finsetInf_prop_iff {ι : Type*} (T : Finset ι) (p : ι → Prop) :
   induction T using Finset.induction_on with
   | empty => simp
   | insert i T _ ih => rw [Finset.inf_insert, Finset.forall_mem_insert, ← ih]; exact Iff.rfl
-
-/-- An inequality between homomorphisms out of `Fr⟨G | R⟩` can be checked on generators. -/
-theorem Fr.le_of_forall_of_le {G : Type u} {R : FreeFrame G → FreeFrame G → Prop} {B : Type v}
-    [Frame B] {h k : FrameHom (Fr R) B} (H : ∀ g, h (Fr.of R g) ≤ k (Fr.of R g)) (x : Fr R) :
-    h x ≤ k x := by
-  obtain ⟨a, rfl⟩ := Fr.mk_surjective x
-  rw [FreeFrame.eq_iSup a]
-  simp only [map_iSup, map_finset_inf]
-  exact iSup_mono fun s => Finset.inf_mono_fun fun g _ => H g
 
 /-- A point of `Fr⟨G | R⟩` on a general element, in terms of its values on generators. -/
 theorem Fr.point_mk_iff {G : Type u} {R : FreeFrame G → FreeFrame G → Prop}
@@ -93,27 +84,6 @@ end Pointwise
 
 variable {D : TopSystem.{u, v}} {E : TopSystem.{u₁, v₁}}
 
-section Spatial
-
-theorem IsSpatial.ext (hD : D.IsSpatial) {a b : D.Ω} (h : ∀ x, D.sat x a ↔ D.sat x b) : a = b :=
-  le_antisymm (hD.le_of_forall_sat fun x => (h x).1) (hD.le_of_forall_sat fun x => (h x).2)
-
-/-- For maps out of a spatial system, a function on opens that is compatible with satisfaction
-is automatically a frame homomorphism. -/
-def homOfSpatial (hD : D.IsSpatial) (f : D.pt → E.pt) (φ : E.Ω → D.Ω)
-    (h : ∀ x b, D.sat x (φ b) ↔ E.sat (f x) b) : Hom D E where
-  pt := f
-  Ω :=
-    { toFun := φ
-      map_top' := hD.ext fun x => (h x ⊤).trans (iff_of_true sat_top sat_top)
-      map_inf' := fun b c => hD.ext fun x => by rw [h, sat_inf, sat_inf, h, h]
-      map_sSup' := fun S => hD.ext fun x => by
-        rw [h, sat_sSup, sat_sSup, Set.exists_mem_image]
-        simp only [h] }
-  sat_iff := h
-
-end Spatial
-
 section Order
 
 /-- The order on continuous maps, `f ⊑ g` iff `Ωf(b) ≤ Ωg(b)` for all `b`. -/
@@ -123,6 +93,17 @@ instance : Preorder (Hom D E) where
   le_trans _ _ _ h h' b := (h b).trans (h' b)
 
 theorem hom_le_iff {f g : Hom D E} : f ≤ g ↔ ∀ b, f.Ω b ≤ g.Ω b := Iff.rfl
+
+theorem Hom.andThen_mono {F : TopSystem.{u₂, v₂}} {f f' : Hom D E} {g g' : Hom E F}
+    (hf : f ≤ f') (hg : g ≤ g') : f ⨾ g ≤ f' ⨾ g' := fun b =>
+  (OrderHomClass.mono f.Ω (hg b)).trans (hf (g'.Ω b))
+
+theorem Hom.spec_of_le {f g : Hom D E} (h : f ≤ g) (x : D.pt) : E.Spec (f.pt x) (g.pt x) :=
+  fun b hb => (g.sat_iff x b).1 (sat_mono (h b) ((f.sat_iff x b).2 hb))
+
+/-- The order on the continuous maps into a localic system is antisymmetric. -/
+theorem IsLocalic.hom_antisymm (hE : E.IsLocalic) {f g : Hom D E} (h : f ≤ g) (h' : g ≤ f) :
+    f = g := hE.hom_ext fun b => (h b).antisymm (h' b)
 
 /-- Theorem 8.6.2 (ii), second equivalence: for spatial `D` the order is pointwise. -/
 theorem hom_le_iff_spec (hD : D.IsSpatial) {f g : Hom D E} :

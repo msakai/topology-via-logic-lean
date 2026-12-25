@@ -169,4 +169,44 @@ theorem IsSpatial.le_of_forall_sat (h : D.IsSpatial) {a b : D.Ω}
     (hab : ∀ x, D.sat x a → D.sat x b) : a ≤ b :=
   ((isSpatial_tfae D).out 1 3 :) |>.1 h a b hab
 
+theorem IsSpatial.ext (hD : D.IsSpatial) {a b : D.Ω} (h : ∀ x, D.sat x a ↔ D.sat x b) : a = b :=
+  le_antisymm (hD.le_of_forall_sat fun x => (h x).1) (hD.le_of_forall_sat fun x => (h x).2)
+
+theorem IsSpatial.exists_sat (hD : D.IsSpatial) {a : D.Ω} (ha : a ≠ ⊥) : ∃ x, D.sat x a := by
+  by_contra! h
+  exact ha (le_bot_iff.1 (hD.le_of_forall_sat fun x hx => (h x hx).elim))
+
+/-- For maps out of a spatial system, a function on opens that is compatible with satisfaction
+is automatically a frame homomorphism. -/
+def homOfSpatial {E : TopSystem.{u₁, v₁}} (hD : D.IsSpatial) (f : D.pt → E.pt)
+    (φ : E.Ω → D.Ω) (h : ∀ x b, D.sat x (φ b) ↔ E.sat (f x) b) : Hom D E where
+  pt := f
+  Ω :=
+    { toFun := φ
+      map_top' := hD.ext fun x => (h x ⊤).trans (iff_of_true sat_top sat_top)
+      map_inf' := fun b c => hD.ext fun x => by rw [h, sat_inf, sat_inf, h, h]
+      map_sSup' := fun S => hD.ext fun x => by
+        rw [h, sat_sSup, sat_sSup, Set.exists_mem_image]
+        simp only [h] }
+  sat_iff := h
+
+/-- For maps out of a spatial system, the points part determines the map. -/
+theorem IsSpatial.hom_ext {E : TopSystem.{u₁, v₁}} (hD : D.IsSpatial)
+    {f g : Hom D E} (h : ∀ x, f.pt x = g.pt x) : f = g :=
+  Hom.ext (funext h) (DFunLike.ext _ _ fun b => hD.ext fun x => by
+    rw [f.sat_iff, g.sat_iff, h])
+
+/-- A spatial system is its own spatialization. -/
+noncomputable def IsSpatial.homeoSpat (hD : D.IsSpatial) : Homeo D D.spat :=
+  (Homeo.ofBijective D.spatMap Function.bijective_id
+    ⟨fun _ _ hab => hD.ext fun x =>
+      Iff.of_eq (congrArg (fun U : D.spat.Ω => D.spat.sat x U) hab),
+      D.spatMap_Ω_surjective⟩).symm
+
+/-- Equal topologies give homeomorphic systems. -/
+def homeoOfTopologyEq {X : Type u} {t t' : TopologicalSpace X} (h : t = t') :
+    Homeo (@ofSpace X t) (@ofSpace X t') := by
+  subst h
+  exact .refl _
+
 end TopologyViaLogic.TopSystem

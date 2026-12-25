@@ -53,6 +53,13 @@ theorem sat_finsetInf (S : Finset D.Ω) : D.sat x (S.inf id) ↔ ∀ a ∈ S, D.
   | empty => simp
   | insert a S _ ih => rw [Finset.inf_insert, sat_inf, ih]; simp
 
+theorem sat_inf_iff {G : Type*} {γ : G → D.Ω} {T : Finset G} :
+    D.sat x (T.inf γ) ↔ ∀ g ∈ T, D.sat x (γ g) := by
+  classical
+  induction T using Finset.induction_on with
+  | empty => exact iff_of_true sat_top (by simp)
+  | insert g T _ ih => rw [Finset.inf_insert, sat_inf, ih, Finset.forall_mem_insert]
+
 theorem sat_sSup (S : Set D.Ω) : D.sat x (sSup S) ↔ ∃ a ∈ S, D.sat x a := by
   rw [map_sSup]; simp only [sSup_image, iSup_Prop_eq, exists_prop]
 
@@ -162,6 +169,16 @@ noncomputable def ofBijective (f : Hom D E) (hpt : f.pt.Bijective)
           rw [← ho a, f.sat_iff, hp, ho] }
     hom_inv := Hom.ext (funext p.symm_apply_apply) (FrameHom.ext ho)
     inv_hom := Hom.ext (funext hp) (FrameHom.ext o.symm_apply_apply) }
+
+/-- The frame part of a homeomorphism is an order isomorphism. -/
+def orderIso (h : Homeo D E) : E.Ω ≃o D.Ω where
+  toFun := h.hom.Ω
+  invFun := h.inv.Ω
+  left_inv := h.inv_Ω_hom_Ω
+  right_inv := h.hom_Ω_inv_Ω
+  map_rel_iff' {a b} := ⟨fun hab => by
+    simpa using (OrderHomClass.mono h.inv.Ω hab : h.inv.Ω (h.hom.Ω a) ≤ h.inv.Ω (h.hom.Ω b)),
+    fun hab => OrderHomClass.mono h.hom.Ω hab⟩
 
 end Homeo
 

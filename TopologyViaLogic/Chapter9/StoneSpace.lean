@@ -394,15 +394,6 @@ attribute [local instance] specPreorder
 
 section Patch
 
-/-- A frame homomorphism into the opens of `E` gives a continuous map to a localic system. -/
-noncomputable def IsLocalic.homOfFrameHom {D : TopSystem.{u, v}} {E : TopSystem.{w, w}}
-    (hD : D.IsLocalic) (φ : FrameHom D.Ω E.Ω) : Hom E D :=
-  (homFrameEquiv E D.Ω).symm φ ⨾ hD.homeoLoc.inv
-
-theorem IsLocalic.homOfFrameHom_Ω {D : TopSystem.{u, v}} {E : TopSystem.{w, w}}
-    (hD : D.IsLocalic) (φ : FrameHom D.Ω E.Ω) (a : D.Ω) : (hD.homOfFrameHom φ).Ω a = φ a :=
-  congrArg φ (hD.homeoLoc.hom_Ω_inv_Ω a)
-
 variable (D : TopSystem.{u, v}) [IsCoherentFrame D.Ω]
 
 /-- Definition 9.5.6: the patch topology, as a system. -/
@@ -414,13 +405,13 @@ variable {D} (hD : D.IsLocalic)
 
 /-- Definition 9.5.6: the natural map from `patch D` to `D`. -/
 noncomputable def patchMap : Hom D.patch D :=
-  hD.homOfFrameHom (((idealLift ((principalHom _).comp Booleanization.of) :
+  hD.homOf (((idealLift ((principalHom _).comp Booleanization.of) :
     FrameHom (Ideal (Compacts D.Ω)) (Ideal (Booleanization (Compacts D.Ω))))).comp
     (frameHomOfOrderIso (IsCoherentFrame.algebraic (A := D.Ω)).idealIso))
 
 theorem patchMap_Ω (k : Compacts D.Ω) :
     (patchMap hD).Ω k.1 = principal (Booleanization.of k) := by
-  refine (hD.homOfFrameHom_Ω _ _).trans ?_
+  refine (hD.homOf_Ω _ _).trans ?_
   have : (IsCoherentFrame.algebraic (A := D.Ω)).idealIso k.1 = principal k :=
     Ideal.ext (Set.ext fun l => (IsAlgebraicDcpo.mem_toIdeal IsCoherentFrame.algebraic).trans
       (mem_principal (x := l) (y := k)).symm)

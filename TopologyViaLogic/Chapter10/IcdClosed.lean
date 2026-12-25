@@ -456,7 +456,7 @@ theorem IsStronglyAlgebraic.isCompletelyCoprime_funSpace_iff (hD : D.IsStronglyA
       exact (show Hom.pt k x = Hom.pt k m from e) ▸ hM.compact m hm
     have hMf : (Subtype.val ⁻¹' M : Set (Compacts D.pt)).Finite :=
       hM.finite.preimage Subtype.val_injective.injOn
-    refine ⟨hMf.toFinset, fun m => ⟨Hom.pt k m.1, hc m.1⟩, ?_, fun m _ n _ h => Hom.map_spec k h,
+    refine ⟨hMf.toFinset, fun m => ⟨Hom.pt k m.1, hc m.1⟩, ?_, fun m _ n _ h => Hom.spec_pt k h,
       hs.ext fun f => (key _ _ f).trans (Iff.trans ?_ hF.sat_cop.symm)⟩
     · rw [hMf.coe_toFinset]
       have : Subtype.val '' (Subtype.val ⁻¹' M : Set (Compacts D.pt)) = M :=

@@ -129,6 +129,7 @@ Lean と Mathlib は v4.37.1 に固定している。
 | 10.2 | `TopologyViaLogic/Chapter10/Basic.lean`、`TopologyViaLogic/Chapter10/Lifting.lean` | 済。`Basic.lean` は章共通の道具(部分フレーム、随伴、点による表示の検証)。10.1節は非形式的な導入なので対象外 |
 | 10.3 | `TopologyViaLogic/Chapter10/Products.lean` | 済 |
 | 10.4 | `TopologyViaLogic/Chapter10/Sums.lean` | 済。普遍性は disjoint sum について示した。coalesced sum は bottom の選択を引数に取る |
+| 10.5 | `TopologyViaLogic/Chapter10/FunctionSpaces.lean`、`TopologyViaLogic/Chapter10/ScottDomains.lean` | 済。例10.5.2 は10.7節のファイルにある。積・持ち上げ・coalesced sum・関数空間で閉じることも示した(冪領域は第11章) |
 
 4.1〜4.3節は、4.4節で使う定義4.3.3と4.3.4をフレームに限って定式化した。一般の代数理論は扱わない。
 

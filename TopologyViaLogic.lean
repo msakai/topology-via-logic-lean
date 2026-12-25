@@ -31,3 +31,5 @@ public import TopologyViaLogic.Chapter10.Basic
 public import TopologyViaLogic.Chapter10.Lifting
 public import TopologyViaLogic.Chapter10.Products
 public import TopologyViaLogic.Chapter10.Sums
+public import TopologyViaLogic.Chapter10.FunctionSpaces
+public import TopologyViaLogic.Chapter10.ScottDomains

@@ -19,3 +19,4 @@ public import TopologyViaLogic.Chapter8.ScottOpenFilter
 public import TopologyViaLogic.Chapter8.HofmannMislove
 public import TopologyViaLogic.Chapter8.Reals
 public import TopologyViaLogic.Chapter8.BitStreams
+public import TopologyViaLogic.Chapter8.CompactProduct

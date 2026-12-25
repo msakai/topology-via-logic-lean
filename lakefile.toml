@@ -1,4 +1,6 @@
 name = "TopologyViaLogic"
+description = "A formalization of Steven Vickers' book Topology via Logic"
+license = "Apache-2.0"
 defaultTargets = ["TopologyViaLogic"]
 
 [leanOptions]

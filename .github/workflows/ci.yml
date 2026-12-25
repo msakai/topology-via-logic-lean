@@ -1,0 +1,24 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      # Installs Lean, fetches the Mathlib cache and builds the library.
+      - uses: leanprover/lean-action@v1
+        with:
+          build-args: --wfail
+      # Style checks and the audit of axioms.
+      - run: scripts/check.sh
+        env:
+          CHECK_LOCALE: C.UTF-8

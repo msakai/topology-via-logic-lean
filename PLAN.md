@@ -133,6 +133,7 @@ Lean と Mathlib は v4.37.1 に固定している。
 | 10.6 | `TopologyViaLogic/Chapter10/MubClosure.lean`、`TopologyViaLogic/Chapter10/StronglyAlgebraic.lean`、`TopologyViaLogic/Chapter10/IcdClosed.lean` | 済。定理10.6.7 は補題10.6.6 からではなく点の側(階段関数)で示し、命題10.6.3 の König の補題は昇鎖条件による帰納法に置き換えた。補題10.6.6、表示、coprime の記述は別に示した |
 | 10.7 | `TopologyViaLogic/Chapter10/DomainEquations.lean` | ビット列の方程式と切り詰めの列による記述は済。`D ≅ [D → D]⊥` の bilimit 解と有限近似の図式の(余)極限としての定式化は、本文が概略だけなので扱わない。演習は未着手 |
 | 11.1 | `TopologyViaLogic/Chapter11/Orders.lean` | 済。有限集合の前順序と、そのイデアル完備化を扱う共通の補題も含む |
+| 11.2 | `TopologyViaLogic/Chapter11/Smyth.lean` | 済。定理11.2.2、命題11.2.3、命題11.2.5 は ΩD が coherent であることだけを仮定する(命題11.2.5 では E に仮定は要らない)。命題11.2.4 の束演算は前順序集合での上限・下限として述べた |
 
 4.1〜4.3節は、4.4節で使う定義4.3.3と4.3.4をフレームに限って定式化した。一般の代数理論は扱わない。
 

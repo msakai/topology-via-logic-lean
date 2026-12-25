@@ -3,6 +3,9 @@
 Steven Vickers, *Topology via Logic* (Cambridge Tracts in Theoretical Computer Science 5,
 Cambridge University Press, 1989) の内容を Lean 4 と Mathlib で形式化する。
 
+この文書は設計の記録と、節ごとの詳しい進捗である。概要は [README.md](README.md)、作業上の規則は
+[AGENTS.md](AGENTS.md) にある。
+
 ## 1. 可能性
 
 - 第3〜9章はほぼ確実に形式化できる。

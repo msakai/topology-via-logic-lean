@@ -109,10 +109,17 @@ Lean と Mathlib は v4.37.1 に固定している。
 | 6.1 | `TopologyViaLogic/Chapter6/Subsystem.lean` | 済。部分空間の位相は、本書の「finest」を「coarsest」と読み替えた(下記) |
 | 6.2 | `TopologyViaLogic/Chapter6/Sublocale.lean` | 済。定理6.2.9の各表示は、それぞれ `Nucleus A` と比較した((ii) は命題6.2.2の形) |
 | 6.3 | `TopologyViaLogic/Chapter6/Sum.lean` | 済。命題6.3.4は任意個の分解に一般化した。相補的な対は添字が `Bool` の場合 |
+| 6.4 | `TopologyViaLogic/Chapter6/Product.lean` | 済。積空間 `X × Y` が `Spat` で得られることも示した。反例(空間的でない積)は対象外 |
+| 6.4 | `TopologyViaLogic/Chapter6/GeneralProduct.lean` | 済。任意の族の積。本書の素描と違い、準基 `(i, a)` で表示した |
 | 7.1 | `TopologyViaLogic/Chapter7/Specialization.lean` | 8.2節に必要な定義7.1.1と7.1.4のみ |
 | 8.1 | `TopologyViaLogic/Chapter8/ScottOpenFilter.lean` | 済 |
 | 8.2 | `TopologyViaLogic/Chapter8/HofmannMislove.lean` | 済。定理8.2.6は連言・選言を集合の共通部分・和集合として定式化した。(i) の分配則は集合演算の分配則に帰着するため、独立した定理にはしていない |
 
 4.1〜4.3節は、4.4節で使う定義4.3.3と4.3.4をフレームに限って定式化した。一般の代数理論は扱わない。
 
-次は第6章(部分系、sublocale、和、積)。
+第6章の演習は扱っていない。
+
+本書の誤植と思われる箇所: 定義6.1.1 は部分空間の位相を「包含写像を連続にする finest な位相」とするが、
+22ページの用語(finest は開集合が最も多い)に従えば「coarsest」が正しい。
+
+次は8.3節以降、または第7章(順序としての点、Scott 位相)の残り。

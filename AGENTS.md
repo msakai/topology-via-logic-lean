@@ -59,8 +59,14 @@ that the build gives no warnings, and that only the axioms `propext`, `Classical
 - Some constructions (`ofSpace`, `prod`, `funSpace`, …) do not unfold in `rw` and `simp`. Use
   `change`, a type ascription, or `.trans` when a rewrite fails on terms that look equal.
 
-## Commits
+## Commits and pull requests
 
+- Do not push to `main` directly. Make every change on a branch and open a pull request, unless the
+  maintainer asks for a direct commit. Keep each pull request to one topic, such as the exercises of
+  one chapter, and include the updates of `README.md` and `PLAN.md` that belong to it.
+- Write the title and the description of a pull request in English. Say which numbered items of the
+  book are covered, what is left out, and where a statement deviates from the book.
+- CI must pass before a pull request is merged. Merging is up to the maintainer.
 - Commit only when `scripts/check.sh` passes. Keep each commit to one topic, with an English message
   in the imperative mood.
 - Do not weaken, rename or delete existing results without saying so in the commit message.

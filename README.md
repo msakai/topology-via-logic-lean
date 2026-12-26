@@ -54,7 +54,6 @@ from the book.
 
 - Satisfaction is stored as a frame homomorphism `Ω → Prop` for each point. `TopSystem.ofRel` gives
   the relational form of Definition 5.1.1.
-- The logic is classical, as in Mathlib.
 - Several results are proved in greater generality, or by a different argument. The docstrings say
   so.
 - Two statements were corrected. In Definition 6.1.1, the subspace topology is the coarsest (not the

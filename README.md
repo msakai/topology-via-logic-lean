@@ -29,7 +29,7 @@ table are in the namespace `TopologyViaLogic`.
 | 3 | The frame of bit streams, presented by observations of bits | `isPresentedBy_kahnRel` |
 | 4 | Presentations of frames, coverages and `C`-ideals | `Fr.existsUnique_lift`, `isPresentedBy_cIdeal` |
 | 5 | Topological systems, spatialization, localification, sobriety | `TopSystem.existsUnique_spat_factor`, `TopSystem.existsUnique_loc_factor`, `isLocalic_kahn` |
-| 6 | Sublocales, sums and products | `frameImageIso`, `TopSystem.existsUnique_prodLift`, `TopSystem.exists_not_isSpatial_prod` |
+| 6 | Sublocales, sums and products, Cantor space, connectedness | `frameImageIso`, `isPresentedBy_assemblyRel`, `TopSystem.existsUnique_prodLift`, `TopSystem.exists_not_isSpatial_prod`, `cantorHomeoPi` |
 | 7 | Specialization order, directed disjunctions, Scott topology | `spec_scottSystem_iff` |
 | 8 | Compactness, the Hofmann–Mislove theorem, function spaces | `TopSystem.IsLocalic.hofmannMislove`, `TopSystem.funPointEquiv` |
 | 9 | Spectral locales, Stone duality, patch and Lawson topologies | `TopSystem.spectralAlgebraicEquivalence`, `TopSystem.stoneEquivalence` |
@@ -39,8 +39,9 @@ table are in the namespace `TopologyViaLogic`.
 
 Not formalized:
 
-- most of the exercises. The exceptions include Exercise 5 of Chapter 7 and most of Exercises 7 to 13
-  and 15 of Chapter 10, on which the solution of domain equations depends;
+- most of the exercises. The exceptions include Exercises 1 to 12 of Chapter 6, Exercise 5 of
+  Chapter 7, and most of Exercises 7 to 13 and 15 of Chapter 10, on which the solution of domain
+  equations depends;
 - the general theory of algebras in Sections 4.1 to 4.3, which is treated for frames only;
 - Chapter 3 beyond what the later chapters need (Mathlib has most of the order theory), including the
   examples of flat domains and function spaces in Section 3.7;

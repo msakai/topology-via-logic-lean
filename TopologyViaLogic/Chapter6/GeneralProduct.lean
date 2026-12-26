@@ -88,6 +88,35 @@ def iTensorHomEquiv : FrameHom (ITensor A) C ≃ ∀ i, FrameHom (A i) C where
 
 end Tensor
 
+section Initial
+
+variable (B : Type v) [Frame B]
+
+/-- The homomorphism from the frame `Prop`, the book's `2`. -/
+def propHom : FrameHom Prop B where
+  toFun p := ⨆ _ : p, ⊤
+  map_top' := by simp
+  map_inf' p q := by by_cases p <;> by_cases q <;> simp [*]
+  map_sSup' S := by
+    apply le_antisymm
+    · refine iSup_le fun h => ?_
+      obtain ⟨p, hp, h⟩ := sSup_Prop_eq.mp h
+      exact (le_iSup_of_le h le_rfl).trans
+        (le_sSup (Set.mem_image_of_mem (fun p : Prop => ⨆ _ : p, (⊤ : B)) hp))
+    · refine sSup_le ?_
+      rintro _ ⟨p, hp, rfl⟩
+      exact iSup_le fun h => le_iSup_of_le (sSup_Prop_eq.mpr ⟨p, hp, h⟩) le_rfl
+
+variable {B}
+
+/-- The frame `Prop` is initial. -/
+theorem propHom_ext (f g : FrameHom Prop B) : f = g := FrameHom.ext fun p => by
+  rcases Classical.em p with h | h
+  · rw [eq_true h]; exact (map_top f).trans (map_top g).symm
+  · rw [eq_false h]; exact (map_bot f).trans (map_bot g).symm
+
+end Initial
+
 namespace TopSystem
 
 variable {ι : Type w} {D : ι → TopSystem.{u, v}} {F : TopSystem.{u₁, v₁}}
@@ -140,29 +169,10 @@ theorem IsLocalic.pi (h : ∀ i, (D i).IsLocalic) : (TopSystem.pi D).IsLocalic :
 def terminal : TopSystem.{0, 0} := ⟨Unit, Prop, fun _ => FrameHom.id _⟩
 
 /-- The nullary product is final: every system has a unique map to `terminal`. -/
-theorem existsUnique_hom_terminal (F : TopSystem.{u₁, v₁}) : ∃! _ : Hom F terminal, True := by
-  let k : FrameHom Prop F.Ω :=
-    { toFun := fun p => ⨆ _ : p, ⊤
-      map_top' := by simp
-      map_inf' := fun p q => by by_cases p <;> by_cases q <;> simp [*]
-      map_sSup' := fun S => by
-        apply le_antisymm
-        · refine iSup_le fun h => ?_
-          obtain ⟨p, hp, h⟩ := sSup_Prop_eq.mp h
-          exact (le_iSup_of_le h le_rfl).trans
-            (le_sSup (Set.mem_image_of_mem (fun p : Prop => ⨆ _ : p, (⊤ : F.Ω)) hp))
-        · refine sSup_le ?_
-          rintro _ ⟨p, hp, rfl⟩
-          exact iSup_le fun h => le_iSup_of_le (sSup_Prop_eq.mpr ⟨p, hp, h⟩) le_rfl }
-  have hk (z) : (F.sat z).comp k = FrameHom.id _ := FrameHom.ext fun p => by
-    change F.sat z (⨆ _ : p, ⊤) = p
-    by_cases h : p <;> simp [h]
-  refine ⟨⟨fun _ => (), k, fun z p => Iff.of_eq (DFunLike.congr_fun (hk z) p)⟩, trivial,
-    fun g _ => Hom.ext rfl (FrameHom.ext fun p => ?_)⟩
-  change g.Ω p = ⨆ _ : p, ⊤
-  rcases Classical.em p with h | h
-  · rw [eq_true h, iSup_true]; exact map_top g.Ω
-  · rw [eq_false h, iSup_false]; exact map_bot g.Ω
+theorem existsUnique_hom_terminal (F : TopSystem.{u₁, v₁}) : ∃! _ : Hom F terminal, True :=
+  have hk (z) : (F.sat z).comp (propHom F.Ω) = FrameHom.id _ := propHom_ext _ _
+  ⟨⟨fun _ => (), propHom F.Ω, fun z p => Iff.of_eq (DFunLike.congr_fun (hk z) p)⟩, trivial,
+    fun _ _ => Hom.ext rfl (propHom_ext _ _)⟩
 
 end TopSystem
 

@@ -119,6 +119,13 @@ Lean と Mathlib は v4.37.1 に固定している。
 | 6.4 | `TopologyViaLogic/Chapter6/Product.lean` | 済。積空間 `X × Y` が `Spat` で得られることも示した |
 | 6.4 | `TopologyViaLogic/Chapter6/GeneralProduct.lean` | 済。任意の族の積。本書の素描と違い、準基 `(i, a)` で表示した |
 | 6.4 | `TopologyViaLogic/Chapter6/NonSpatialProduct.lean` | 済。空間的でない積の反例。本書は文献を引くだけなので、実数直線の有理数全体と無理数全体の積を使い、空でない Hausdorff 空間の互いに交わらない稠密部分空間について一般に示した |
+| 6章 演習1・2 | `TopologyViaLogic/Chapter6/Assembly.lean` | 済。演習1の A′ は `Nucleus A` とし、系6.2.5 の C-イデアルのフレームについても同じ表示を示した。regular epi についての小さい活字の注意は扱わない |
+| 6章 演習3・4 | `TopologyViaLogic/Chapter6/RegularOpens.lean` | 済。演習4 は記号が2つ以上の任意の集合について示した(記号が1つだと成り立たない)。第3章の演習4 のうち二重否定の部分を含む |
+| 6章 演習5・6 | `TopologyViaLogic/Chapter6/OpenClosed.lean` | 済。演習6 は答えが一つに定まらない問いなので、核・合同・合同前順序・不動点・準同型像・関係の各記述での演算をまとめた |
+| 6章 演習7・9・10 | `TopologyViaLogic/Chapter6/TensorIso.lean` | 済。演習7 の対称モノイダル圏についての注意は扱わない。演習9 は、各点が最小の開をもつ系の積が空間的であることから導いた |
+| 6章 演習8 | `TopologyViaLogic/Chapter6/Plane.lean` | 済。第1章の「境界点を含まない集合」という説明を、ユークリッド距離で定式化した |
+| 6章 演習11 | `TopologyViaLogic/Chapter6/Cantor.lean` | 済。空間的であることは、有限列を一つずつ伸ばす議論で示した。点の空間が積空間 `ℕ → Bool` であることも示した |
+| 6章 演習12 | `TopologyViaLogic/Chapter6/Connected.lean` | 済。(i) は Mathlib の結果による。空の系も連結とする(本書の定義どおり) |
 | 7.1 | `TopologyViaLogic/Chapter7/Specialization.lean` | 済。Mathlib の `⤳` とは向きが逆 |
 | 7.2 | `TopologyViaLogic/Chapter7/Disjunction.lean` | 済。命題7.2.2の逆に対する2つの反例を含む |
 | 7.3 | `TopologyViaLogic/Chapter7/Scott.lean` | 済。Mathlib の `Topology.scott` を使い、開集合が本書の定義と一致することを示した。演習5を含む |
@@ -150,7 +157,7 @@ Lean と Mathlib は v4.37.1 に固定している。
 
 4.1〜4.3節は、4.4節で使う定義4.3.3と4.3.4をフレームに限って定式化した。一般の代数理論は扱わない。
 
-第6章の演習は扱っていない。
+第6章の演習13・14(系の圏の極限と余極限)は扱っていない。
 
 本書の誤植と思われる箇所: 定義6.1.1 は部分空間の位相を「包含写像を連続にする finest な位相」とするが、
 22ページの用語(finest は開集合が最も多い)に従えば「coarsest」が正しい。
@@ -158,5 +165,5 @@ Lean と Mathlib は v4.37.1 に固定している。
 
 本文の第12章まで一通り済んだ。主に残っているもの:
 
-- 各章の演習(第7章の演習5と、第10章の演習7〜13・15 の大部分を除く)
+- 各章の演習(第6章の演習1〜12、第7章の演習5と、第10章の演習7〜13・15 の大部分を除く)
 - 4.1〜4.3節の一般の代数理論

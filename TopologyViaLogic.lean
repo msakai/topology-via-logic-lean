@@ -14,7 +14,14 @@ public import TopologyViaLogic.Chapter6.Sublocale
 public import TopologyViaLogic.Chapter6.Sum
 public import TopologyViaLogic.Chapter6.Product
 public import TopologyViaLogic.Chapter6.GeneralProduct
+public import TopologyViaLogic.Chapter6.RegularOpens
 public import TopologyViaLogic.Chapter6.NonSpatialProduct
+public import TopologyViaLogic.Chapter6.OpenClosed
+public import TopologyViaLogic.Chapter6.Assembly
+public import TopologyViaLogic.Chapter6.TensorIso
+public import TopologyViaLogic.Chapter6.Plane
+public import TopologyViaLogic.Chapter6.Cantor
+public import TopologyViaLogic.Chapter6.Connected
 public import TopologyViaLogic.Chapter7.Specialization
 public import TopologyViaLogic.Chapter7.Disjunction
 public import TopologyViaLogic.Chapter7.Scott

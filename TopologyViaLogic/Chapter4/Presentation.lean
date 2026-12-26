@@ -313,6 +313,25 @@ theorem isPresentedBy_of (R : FreeFrame G → FreeFrame G → Prop) : IsPresente
     rw [this]
     exact Function.bijective_id⟩
 
+/-- To show that `A` is presented by `⟨G | R⟩`, it is enough to give a homomorphism from `A` to
+`Fr R` that is inverse to the canonical one. -/
+theorem IsPresentedBy.of_inverse (h : Validates R γ) (k : FrameHom A (Fr R))
+    (h1 : ∀ g, k (γ g) = Fr.of R g) (h2 : ∀ a, Fr.lift γ h (k a) = a) : IsPresentedBy R γ := by
+  have h1' : k.comp (Fr.lift γ h) = .id _ :=
+    Fr.hom_ext fun g => (congrArg k (Fr.lift_of γ h g)).trans (h1 g)
+  exact ⟨h, Function.bijective_iff_has_inverse.2 ⟨k, DFunLike.congr_fun h1', h2⟩⟩
+
+/-- A presentation can be transported along a bijective homomorphism. -/
+theorem IsPresentedBy.comp_bijective {C : Type v} [Frame C] (hγ : IsPresentedBy R γ)
+    (f : FrameHom A C) (hf : Function.Bijective f) : IsPresentedBy R (f ∘ γ) := by
+  obtain ⟨h, hb⟩ := hγ
+  have h' : Validates R (f ∘ γ) := fun a b hab => by
+    rw [FreeFrame.lift_comp, FreeFrame.lift_comp]
+    exact OrderHomClass.mono f (h a b hab)
+  have e : Fr.lift (f ∘ γ) h' = f.comp (Fr.lift γ h) := Fr.hom_ext fun g =>
+    (Fr.lift_of _ h' g).trans (congrArg f (Fr.lift_of γ h g)).symm
+  exact ⟨h', e ▸ hf.comp hb⟩
+
 end Universal
 
 section Canonical

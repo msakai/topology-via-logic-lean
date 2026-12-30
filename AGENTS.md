@@ -12,6 +12,8 @@ lake exe cache get               # once, to download the compiled Mathlib
 lake build                       # build everything
 lake env lean path/to/File.lean  # check one file; its imports must have been built
 scripts/check.sh                 # all checks; must pass before every commit
+scripts/statements.py PATH       # print files without proofs, to read the statements
+scripts/book.py                  # text and images of pages of a private scan; items not covered
 ```
 
 `scripts/check.sh` checks that the root file imports every module, that the words `sorry`, `axiom`
@@ -71,4 +73,5 @@ that the build gives no warnings, and that only the axioms `propext`, `Classical
   in the imperative mood.
 - Do not weaken, rename or delete existing results without saying so in the commit message.
 - A successful build shows that the proofs are correct, not that the definitions and statements
-  express those of the book. Compare them with the book before you call a section done.
+  express those of the book. Compare them with the book before you call a section done, following
+  `.claude/skills/compare-with-book/SKILL.md`.

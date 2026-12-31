@@ -3,7 +3,7 @@ module
 public import Mathlib.Topology.Algebra.Order.Archimedean
 public import Mathlib.Topology.Instances.Irrational
 public import TopologyViaLogic.Chapter6.Product
-public import TopologyViaLogic.Chapter6.Sublocale
+public import TopologyViaLogic.Chapter6.RegularOpens
 
 /-!
 # Section 6.4: a product of spatial systems that is not spatial
@@ -25,24 +25,6 @@ open Order TopologicalSpace
 universe u
 
 namespace TopologyViaLogic
-
-/-- Double negation is a nucleus (Exercise 3 of Chapter 6). Its fixpoints are the regular opens. -/
-def doubleNegNucleus (A : Type u) [Frame A] : Nucleus A where
-  toFun a := aᶜᶜ
-  map_inf' := compl_compl_inf_distrib
-  idempotent' a := (compl_compl_compl aᶜ).le
-  le_apply' _ := le_compl_compl
-
-theorem doubleNegNucleus_restrict_le_iff {A : Type u} [Frame A] {a b : A} :
-    (doubleNegNucleus A).restrict a ≤ (doubleNegNucleus A).restrict b ↔ Disjoint a bᶜ := by
-  rw [← le_kerNucleus_iff, kerNucleus_restrict]
-  exact le_compl_iff_disjoint_right
-
-theorem doubleNegNucleus_restrict_bot_ne_top {A : Type u} [Frame A] [Nontrivial A] :
-    (doubleNegNucleus A).restrict ⊥ ≠ (doubleNegNucleus A).restrict ⊤ := fun h =>
-  bot_ne_top (α := A) <| by
-    have := doubleNegNucleus_restrict_le_iff.1 h.ge
-    rwa [compl_bot, disjoint_self, eq_comm] at this
 
 section Dense
 

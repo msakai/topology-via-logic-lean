@@ -210,7 +210,9 @@ theorem exists_nucleus_eq_iff {ν : A → A} :
   · rintro ⟨h1, h2⟩
     exact ⟨⟨⟨ν, h2⟩, fun a => (h1 a).2.ge, fun a => (h1 a).1⟩, rfl⟩
 
-/-- Theorem 6.2.7. -/
+/-- Theorem 6.2.7. The book constructs the quotient from a coverage, and shows in Lemma 6.2.7.1 that
+it is one. We use the frame of fixpoints of Mathlib's `Nucleus` instead, so the lemma is not needed
+and is not formalized. -/
 theorem isNucleusOf_iff {ν : A → A} :
     (∃ (B : Type u) (_ : Frame B) (f : FrameHom A B), Function.Surjective f ∧
         ∀ a, ν a = sSup {x | f x = f a}) ↔

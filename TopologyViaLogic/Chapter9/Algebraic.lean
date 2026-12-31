@@ -482,8 +482,10 @@ section FiniteJoins
 
 variable {D : Type v} [SemilatticeSup D] [OrderBot D]
 
-/-- Proposition 9.1.6: finite joins of compact elements are compact. (The binary case is Mathlib's
-`IsCompactElement.sup`.) -/
+/-- Proposition 9.1.6, for posets with all finite joins: finite joins of compact elements are
+compact. (The binary case is Mathlib's `IsCompactElement.sup`.) The proposition of the book, about
+those finite joins that exist in an arbitrary poset, is `isCompactElement_of_isLUB` in
+Chapter 10. -/
 theorem isCompactElement_finsetSup {ι : Type*} (T : Finset ι) (f : ι → D)
     (h : ∀ i ∈ T, IsCompactElement (f i)) : IsCompactElement (T.sup f) := by
   classical

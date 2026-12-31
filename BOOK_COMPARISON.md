@@ -4,8 +4,9 @@ This report lists differences between the Lean files and Vickers, *Topology via 
 `README.md` and `PLAN.md` do not mention. It describes commit `38d4411`. Page numbers are those of
 the book (corrected reprint).
 
-Pull request #1 (Exercises 1 to 12 of Chapter 6) was open at that commit and is not covered. It
-settles C1 and the row on Example 5.4.4 in section D, and it moves `doubleNegNucleus` to another file.
+Exercises 1 to 12 of Chapter 6 were formalized after that commit. They were compared separately, at
+commit `6563895`; see section F. Entries that have been settled since are kept and marked **Settled**.
+File and line references in sections A to E are those of `38d4411`.
 
 ## Summary
 
@@ -13,9 +14,10 @@ settles C1 and the row on Example 5.4.4 in section D, and it moves `doubleNegNuc
   be claimed in a form that is mathematically wrong.
 - Four statements of the book are missing although the status table does not say so (A1 to A4).
 - Three numbered items are stated in a form that differs from the book (B1 to B3).
-- `PLAN.md` disagrees with the code in three places (C1 to C3).
+- `PLAN.md` disagreed with the code in three places (C1 to C3, all settled).
 - The remaining differences are minor (section D), or already explained in a docstring (section E).
 - No differences to report were found in Chapter 7.
+- Exercises 1 to 12 of Chapter 6 agree with the book, apart from two small gaps (section F).
 
 ## Method and limits
 
@@ -37,7 +39,8 @@ settles C1 and the row on Example 5.4.4 in section D, and it moves `doubleNegNuc
 6.2.7 form a coverage. It has no counterpart. `isNucleusOf_iff`
 (`TopologyViaLogic/Chapter6/Sublocale.lean:214`) proves the theorem with the quotient frame of
 Mathlib's `Nucleus` instead of a coverage. `PLAN.md` marks Section 6.2 as done and does not mention
-the changed proof or the omitted lemma.
+the changed proof or the omitted lemma. **Documented:** both are now explained in the docstring and in
+`PLAN.md`. The lemma itself is still missing.
 
 **A2. Scott domains and separated sums (p. 146, also Exercise 6 of Chapter 10).** The book lists
 separated sums `(D + E)⊥` among the constructions that preserve Scott domains. The code has products,
@@ -72,37 +75,40 @@ Definition 4.3.4 was restricted to frames, but not that its form was changed.
 (`TopologyViaLogic/Chapter8/Reals.lean:73`) has the hypothesis `x ≤ y`, which the statement in the
 book lacks. It is needed: for `x > y` the interval is empty and there is no `z₀`. This is a small
 correction of the book, so by the rule in `AGENTS.md` it should be explained in the docstring and
-recorded in `PLAN.md`; neither is done.
+recorded in `PLAN.md`; neither is done. **Settled:** both are done.
 
 **B3. Proposition 9.1.6 (p. 118).** The book states it for any poset, for those finite sets that have a
 join. The theorem with this number, `isCompactElement_finsetSup`
 (`TopologyViaLogic/Chapter9/Algebraic.lean:487`), assumes that all finite joins exist
 (`SemilatticeSup`, `OrderBot`). The general form is proved, but as `isCompactElement_of_isLUB`
 (`TopologyViaLogic/Chapter10/ScottDomains.lean:62`). Its docstring does not mention the proposition,
-and speaks of bounded complete dcpos although the theorem needs only a preorder.
+and speaks of bounded complete dcpos although the theorem needs only a preorder. **Settled:** the
+general theorem now carries the number, and the docstrings and `PLAN.md` say which theorem is which.
 
 ## C. Places where `PLAN.md` and the code disagree
 
 **C1. Exercise 3 of Chapter 6.** `PLAN.md` says that the exercises of Chapter 6 are not treated.
 `doubleNegNucleus` (`TopologyViaLogic/Chapter6/NonSpatialProduct.lean:30`) proves the part of
-Exercise 3 that says that double negation is a nucleus, and its docstring says so.
+Exercise 3 that says that double negation is a nucleus, and its docstring says so. **Settled:** all of
+Exercise 3 is formalized (`TopologyViaLogic/Chapter6/RegularOpens.lean`), and `PLAN.md` says so.
 
 **C2. Exercise 3 of Chapter 10.** `PLAN.md` says that Exercises 1 to 5 are not started. Exercise 3, in
 the sense of strongly algebraic locales, is `IsScottDomain.isStronglyAlgebraic`
-(`TopologyViaLogic/Chapter10/StronglyAlgebraic.lean:471`).
+(`TopologyViaLogic/Chapter10/StronglyAlgebraic.lean:471`). **Settled** in `PLAN.md`.
 
 **C3. Central idempotents and decompositions (p. 182).** `PLAN.md` says that the correspondence between
 central idempotents and direct product decompositions of a ring is proved. The code has maps in both
 directions, but only one round trip, `ofDecomposition_decomposition`
 (`TopologyViaLogic/Chapter12/Pierce.lean:162`). That a decomposition is recovered up to isomorphism
-from its idempotent is not stated.
+from its idempotent is not stated. **Settled** in `PLAN.md` and the docstrings, which now say what is
+proved. The other round trip is still missing.
 
 ## D. Minor differences
 
 | Item | Lean | Difference |
 |---|---|---|
 | Prop. 3.7.3 (p. 26) | `Chapter5/Kahn.lean` | The comparison of joins of `starts l` has no theorem or label. It is immediate from `starts_le_starts_iff` (line 252). `PLAN.md` marks Section 3.7 as done. |
-| Example 5.4.4 (p. 63) | `Chapter5/Examples.lean:275` | The points of `Ω2^ω` are not identified with the infinite streams (left to the reader in the book). `TotalBits` is used only for Example 5.1.5. |
+| Example 5.4.4 (p. 63) | `Chapter5/Examples.lean:275` | The points of `Ω2^ω` are not identified with the infinite streams (left to the reader in the book). `TotalBits` is used only for Example 5.1.5. **Settled:** `isLocalic_cantor` (`Chapter6/Cantor.lean`). |
 | Section 5.6 (p. 68) | none | The section has no row in the status table. The description of a system by a frame homomorphism from its opens to the subsets of its points is not formalized. |
 | Def. 6.2.1 | `Chapter6/Sublocale.lean:36` | `ImageLE` is defined for all homomorphisms out of `A`; the docstring speaks of surjections. |
 | Theorem 6.2.9 (p. 76) | `Chapter6/Sublocale.lean` | The isomorphisms use the opposite of the book's order throughout: `≤` on nuclei and inclusion of congruences, where the book uses `≥` and `⊇`. The two forms are equivalent. |
@@ -132,8 +138,24 @@ Paths in this table are relative to `TopologyViaLogic/`. In addition, Propositio
 localic instead of spatial locales (`IsLocalic.exists_coprimePoint` and the theorems after it,
 `TopologyViaLogic/Chapter9/Coprime.lean:197`); the docstrings do not point this out.
 
+## F. Exercises 1 to 12 of Chapter 6 (pp. 85-88)
+
+The statements were compared with the page images in the same way, together with the passages that the
+exercises refer to (pp. 1-2 for Exercise 8, p. 37 for Exercise 3). Nothing contradicts the book, and
+the restrictions that `PLAN.md` records are accurate. Two gaps were not recorded; `PLAN.md` now
+mentions them.
+
+| Item | Lean | Difference |
+|---|---|---|
+| Exercise 5 (p. 87) | `Chapter6/OpenClosed.lean` | For the question about the other descriptions of Theorem 6.2.9, `o(U)` is described as a homomorphic image (`kerNucleus_infHom`), but there is no such theorem for `c(U)` and the map `a ↦ a ⊔ U`. |
+| Exercise 6 (p. 87) | `Chapter6/OpenClosed.lean` | The question is open-ended. Not every operation is expressed in every description: there is nothing on `C`-ideals, joins are described only for relations and sublocales, and the implication only for nuclei and congruence preorders. |
+
+Paths in this table are relative to `TopologyViaLogic/`. Two generalizations are harmless: Exercise 4 is
+proved for any set of at least two symbols, and the bits in Exercise 11 are numbered from 0 instead
+of 1. Exercises 13 and 14 are not formalized, as `PLAN.md` says.
+
 ## Suggested order of work
 
-1. Documentation only: B2, B3, C1 to C3, and the note on the proof of Theorem 6.2.7 (A1).
-2. Short additions: the converse in B1 with Proposition 4.3.5, A4, and Proposition 3.7.3.
-3. Separate developments: A2 and A3.
+1. Short additions: the converse in B1 with Proposition 4.3.5, A4, Proposition 3.7.3, the second round
+   trip in C3, and the description of `c(U)` in section F.
+2. Separate developments: A2 and A3.

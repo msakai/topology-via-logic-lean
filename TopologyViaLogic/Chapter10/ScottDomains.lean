@@ -57,8 +57,8 @@ theorem isBoundedComplete_of_finite (hX : IsAlgebraicDcpo X)
   · rintro z ⟨F, h1, h2⟩
     exact (h2 y).2 fun k hk => let ⟨s, hs, hks⟩ := h1 k hk; hks.trans (hy hs)
 
-/-- In a bounded complete dcpo, least upper bounds of finite sets of compact elements are
-compact. -/
+/-- Proposition 9.1.6. If a finite set of compact elements has a least upper bound, then this is
+compact. No other joins need to exist. -/
 theorem isCompactElement_of_isLUB {F : Finset X} (hF : ∀ k ∈ F, IsCompactElement k) {x : X}
     (hx : IsLUB (F : Set X) x) : IsCompactElement x := by
   classical

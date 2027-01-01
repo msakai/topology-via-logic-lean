@@ -1,6 +1,7 @@
 module
 
 public import Mathlib.Order.Irreducible
+public import TopologyViaLogic.Chapter4.Presentation
 public import TopologyViaLogic.Chapter5.System
 
 /-!
@@ -16,26 +17,6 @@ open Order
 universe u v u₁ v₁
 
 namespace TopologyViaLogic
-
-/-- An order isomorphism of frames, as a frame homomorphism. -/
-def frameHomOfOrderIso {A : Type v} {B : Type v₁} [Frame A] [Frame B] (e : A ≃o B) :
-    FrameHom A B where
-  toFun := e
-  map_inf' := e.map_inf
-  map_top' := e.map_top
-  map_sSup' S := by rw [e.map_sSup, sSup_image]
-
-/-- Two frame homomorphisms inverse to each other give an order isomorphism. -/
-def orderIsoOfInverse {A : Type v} {B : Type v₁} [Frame A] [Frame B] (f : FrameHom A B)
-    (g : FrameHom B A) (h1 : g.comp f = .id A) (h2 : f.comp g = .id B) : A ≃o B where
-  toFun := f
-  invFun := g
-  left_inv := DFunLike.congr_fun h1
-  right_inv := DFunLike.congr_fun h2
-  map_rel_iff' {a b} := ⟨fun h => by
-    have := OrderHomClass.mono g h
-    exact (DFunLike.congr_fun h1 a).symm.trans_le (this.trans_eq (DFunLike.congr_fun h1 b)),
-    fun h => OrderHomClass.mono f h⟩
 
 namespace TopSystem
 

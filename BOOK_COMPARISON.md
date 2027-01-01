@@ -12,8 +12,9 @@ File and line references in sections A to E are those of `38d4411`.
 
 - No definition or theorem was found that contradicts the book, and no numbered result was found to
   be claimed in a form that is mathematically wrong.
-- Four statements of the book are missing although the status table does not say so (A1 to A4).
-- Three numbered items are stated in a form that differs from the book (B1 to B3).
+- Four statements of the book were missing although the status table did not say so (A1 to A4). A4 is
+  settled and A1 is documented.
+- Three numbered items were stated in a form that differs from the book (B1 to B3, all settled).
 - `PLAN.md` disagreed with the code in three places (C1 to C3, all settled).
 - The remaining differences are minor (section D), or already explained in a docstring (section E).
 - No differences to report were found in Chapter 7.
@@ -60,7 +61,10 @@ is terminated and finite. The code covers terminated lists (`sat_foldr_box`,
 `TopologyViaLogic/Chapter11/Lists.lean:302`) and unterminated finite lists (`not_sat_foldr_box`,
 line 309), but has no statement that an infinite list never satisfies `□a`. For `◇a` the general case
 is present (`sat_listDia_iff`, `TopologyViaLogic/Chapter11/ListDomain.lean:258`). The readings of
-`□true`, `□false` and `◇true` given on p. 178 are not stated separately either.
+`□true`, `□false` and `◇true` given on p. 178 are not stated separately either. **Settled:**
+`sat_listBox_iff` characterizes the lists that satisfy `□a`, for every solution of the domain equation;
+`sat_listBox_top_iff`, `sat_listBox_bot_iff` and `sat_listDia_top_iff` give the three readings, and
+`not_sat_listBox_of_infinite` is the case of infinite lists.
 
 ## B. Numbered items stated differently
 
@@ -69,7 +73,9 @@ universal property. `IsPresentedBy` (`TopologyViaLogic/Chapter4/Presentation.lea
 that the relations hold and that the induced map from `Fr R` is bijective. Only one direction of the
 equivalence is proved, `IsPresentedBy.existsUnique_lift` (line 283). The converse is missing, and so is
 Proposition 4.3.5, the uniqueness of the presented algebra up to isomorphism. `PLAN.md` says that
-Definition 4.3.4 was restricted to frames, but not that its form was changed.
+Definition 4.3.4 was restricted to frames, but not that its form was changed. **Settled:** the
+equivalence is `isPresentedBy_iff_existsUnique`, with `A`, the generators and the models in one
+universe, and Proposition 4.3.5 is `IsPresentedBy.existsUnique_orderIso`.
 
 **B2. Theorem 8.3.6 (p. 105).** `exists_forall_le_of_continuousOn`
 (`TopologyViaLogic/Chapter8/Reals.lean:73`) has the hypothesis `x ≤ y`, which the statement in the
@@ -100,14 +106,14 @@ the sense of strongly algebraic locales, is `IsScottDomain.isStronglyAlgebraic`
 central idempotents and direct product decompositions of a ring is proved. The code has maps in both
 directions, but only one round trip, `ofDecomposition_decomposition`
 (`TopologyViaLogic/Chapter12/Pierce.lean:162`). That a decomposition is recovered up to isomorphism
-from its idempotent is not stated. **Settled** in `PLAN.md` and the docstrings, which now say what is
-proved. The other round trip is still missing.
+from its idempotent is not stated. **Settled:** the other round trip is
+`decomposition_ofDecomposition`.
 
 ## D. Minor differences
 
 | Item | Lean | Difference |
 |---|---|---|
-| Prop. 3.7.3 (p. 26) | `Chapter5/Kahn.lean` | The comparison of joins of `starts l` has no theorem or label. It is immediate from `starts_le_starts_iff` (line 252). `PLAN.md` marks Section 3.7 as done. |
+| Prop. 3.7.3 (p. 26) | `Chapter5/Kahn.lean` | The comparison of joins of `starts l` has no theorem or label. It is immediate from `starts_le_starts_iff` (line 252). `PLAN.md` marks Section 3.7 as done. **Settled:** `iSup_starts_le_iSup_starts_iff`. |
 | Example 5.4.4 (p. 63) | `Chapter5/Examples.lean:275` | The points of `Ω2^ω` are not identified with the infinite streams (left to the reader in the book). `TotalBits` is used only for Example 5.1.5. **Settled:** `isLocalic_cantor` (`Chapter6/Cantor.lean`). |
 | Section 5.6 (p. 68) | none | The section has no row in the status table. The description of a system by a frame homomorphism from its opens to the subsets of its points is not formalized. |
 | Def. 6.2.1 | `Chapter6/Sublocale.lean:36` | `ImageLE` is defined for all homomorphisms out of `A`; the docstring speaks of surjections. |
@@ -142,12 +148,12 @@ localic instead of spatial locales (`IsLocalic.exists_coprimePoint` and the theo
 
 The statements were compared with the page images in the same way, together with the passages that the
 exercises refer to (pp. 1-2 for Exercise 8, p. 37 for Exercise 3). Nothing contradicts the book, and
-the restrictions that `PLAN.md` records are accurate. Two gaps were not recorded; `PLAN.md` now
-mentions them.
+the restrictions that `PLAN.md` records are accurate. Two gaps were not recorded. The first has
+been filled since, and `PLAN.md` mentions the second.
 
 | Item | Lean | Difference |
 |---|---|---|
-| Exercise 5 (p. 87) | `Chapter6/OpenClosed.lean` | For the question about the other descriptions of Theorem 6.2.9, `o(U)` is described as a homomorphic image (`kerNucleus_infHom`), but there is no such theorem for `c(U)` and the map `a ↦ a ⊔ U`. |
+| Exercise 5 (p. 87) | `Chapter6/OpenClosed.lean` | For the question about the other descriptions of Theorem 6.2.9, `o(U)` is described as a homomorphic image (`kerNucleus_infHom`), but there is no such theorem for `c(U)` and the map `a ↦ a ⊔ U`. **Settled:** `kerNucleus_supHom`. |
 | Exercise 6 (p. 87) | `Chapter6/OpenClosed.lean` | The question is open-ended. Not every operation is expressed in every description: there is nothing on `C`-ideals, joins are described only for relations and sublocales, and the implication only for nuclei and congruence preorders. |
 
 Paths in this table are relative to `TopologyViaLogic/`. Two generalizations are harmless: Exercise 4 is
@@ -156,6 +162,5 @@ of 1. Exercises 13 and 14 are not formalized, as `PLAN.md` says.
 
 ## Suggested order of work
 
-1. Short additions: the converse in B1 with Proposition 4.3.5, A4, Proposition 3.7.3, the second round
-   trip in C3, and the description of `c(U)` in section F.
-2. Separate developments: A2 and A3.
+Two separate developments remain: A2 (separated sums) and A3 (second countability). The unsettled rows
+of section D are optional.

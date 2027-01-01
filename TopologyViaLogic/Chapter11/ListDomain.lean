@@ -253,6 +253,21 @@ theorem nilList_listEquation (hA : A.IsSpatial) (hc : A.IsLocallyCompact) :
 theorem consList_listEquation (hA : A.IsSpatial) (hc : A.IsLocallyCompact) (x : A.pt)
     (l : ListPt A.pt) : consList (listEquation hA hc) x l = ListPt.cons x l := rfl
 
+theorem foldr_cons_nil_length (xs : List A.pt) :
+    (xs.foldr ListPt.cons ListPt.nil).1 xs.length = some none := by
+  induction xs with
+  | nil => rfl
+  | cons x xs ih => exact ih
+
+/-- An infinite list satisfies no `□a`. -/
+theorem not_sat_listBox_of_infinite (hA : A.IsSpatial) (hc : A.IsLocallyCompact) {l : ListPt A.pt}
+    (hl : ∀ n, ∃ x, l.1 n = some (some x)) (a : A.Ω) :
+    ¬ (listDomain A).sat l (listBox (listEquation hA hc) a) := fun h => by
+  obtain ⟨xs, hxs, -⟩ := (sat_listBox_iff _).1 h
+  obtain ⟨x, hx⟩ := hl xs.length
+  have hn : l.1 xs.length = some none := hxs ▸ foldr_cons_nil_length xs
+  cases hx.symm.trans hn
+
 /-- In the domain of lists, every list, finite or not, satisfies `◇a` iff one of its elements
 satisfies `a`. -/
 theorem sat_listDia_iff (hA : A.IsSpatial) (hc : A.IsLocallyCompact) {l : ListPt A.pt} {a : A.Ω} :

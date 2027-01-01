@@ -251,6 +251,14 @@ theorem starts_le_iff {l : Word X} {a : KahnFrame X} : starts l ≤ a ↔ a.Mem 
 /-- Lemma 3.7.2 and its converse. -/
 theorem starts_le_starts_iff {l m : Word X} : starts m ≤ starts l ↔ l ≤ m := starts_le_iff
 
+/-- Proposition 3.7.3 and its converse. -/
+theorem iSup_starts_le_iSup_starts_iff {L M : Set (Word X)} :
+    ⨆ l ∈ L, starts l ≤ ⨆ m ∈ M, starts m ↔ ∀ l ∈ L, ∃ m ∈ M, m ≤ l := by
+  rw [iSup₂_le_iff, ← sSup_image]
+  refine forall₂_congr fun l _ => ?_
+  rw [starts_le_iff, mem_sSup, Set.exists_mem_image]
+  rfl
+
 /-- Proposition 3.7.4. Every open is the join of the `starts l` for `l` in an upper closed set. -/
 theorem eq_iSup_starts (a : KahnFrame X) : a = ⨆ l : {l // a.Mem l}, starts l.1 :=
   le_antisymm (le_iff.2 fun l hl => starts_le_iff.1 (le_iSup_of_le ⟨l, hl⟩ le_rfl))

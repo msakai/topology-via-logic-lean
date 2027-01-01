@@ -305,6 +305,49 @@ theorem sat_foldr_box {xs : List A.pt} {a : A.Ω} :
   | nil => simpa using sat_nilList_box h a
   | cons x xs ih => rw [List.foldr_cons, sat_consList_box, ih, List.forall_mem_cons]
 
+/-- A list satisfies `□a` iff it is finite and terminated and all its elements satisfy `a`. In
+particular no infinite list satisfies `□a`. -/
+theorem sat_listBox_iff {l : D.pt} {a : A.Ω} : D.sat l (listBox h a) ↔
+    ∃ xs : List A.pt, l = xs.foldr (consList h) (nilList h) ∧ ∀ x ∈ xs, A.sat x a := by
+  constructor
+  · rw [listBox_eq_iSup, map_iSup, iSup_Prop_eq]
+    rintro ⟨n, hn⟩
+    induction n generalizing l with
+    | zero => exact (not_sat_bot hn).elim
+    | succ n ih =>
+      rw [Function.iterate_succ_apply'] at hn
+      rcases list_cases h l with rfl | rfl | ⟨x, l, rfl⟩
+      · exact (not_sat_botList_listF h a _ hn).elim
+      · exact ⟨[], rfl, by simp⟩
+      · rw [listF_apply, map_sup] at hn
+        obtain ⟨hx, hl⟩ := (sat_consList_cons h).1 (hn.resolve_left (not_sat_consList_nil h))
+        obtain ⟨xs, rfl, hxs⟩ := ih hl
+        exact ⟨x :: xs, rfl, List.forall_mem_cons.2 ⟨hx, hxs⟩⟩
+  · rintro ⟨xs, rfl, hxs⟩
+    exact (sat_foldr_box h).2 hxs
+
+/-- `□true` means that the list is finite and terminated. -/
+theorem sat_listBox_top_iff {l : D.pt} : D.sat l (listBox h ⊤) ↔
+    ∃ xs : List A.pt, l = xs.foldr (consList h) (nilList h) :=
+  (sat_listBox_iff h).trans (exists_congr fun _ => and_iff_left fun _ _ => sat_top)
+
+/-- `□false` means that the list is `nil`. -/
+theorem sat_listBox_bot_iff {l : D.pt} : D.sat l (listBox h ⊥) ↔ l = nilList h := by
+  refine ⟨fun hl => ?_, fun hl => hl ▸ sat_nilList_box h ⊥⟩
+  obtain ⟨_ | ⟨x, xs⟩, rfl, hxs⟩ := (sat_listBox_iff h).1 hl
+  · rfl
+  · exact (not_sat_bot (hxs x List.mem_cons_self)).elim
+
+/-- `◇true` means that the list has an element, that is, it is neither `⊥` nor `nil`. -/
+theorem sat_listDia_top_iff {l : D.pt} :
+    D.sat l (listDia h ⊤) ↔ l ≠ botList h ∧ l ≠ nilList h := by
+  constructor
+  · intro hl
+    exact ⟨fun e => not_sat_botList_dia h ⊤ (e ▸ hl), fun e => not_sat_nilList_dia h ⊤ (e ▸ hl)⟩
+  · rintro ⟨h1, h2⟩
+    obtain ⟨x, l, rfl⟩ := ((list_cases h l).resolve_left h1).resolve_left h2
+    exact (sat_consList_dia h).2 (.inl sat_top)
+
 /-- An unterminated finite list satisfies no `□a`. -/
 theorem not_sat_foldr_box {xs : List A.pt} {a : A.Ω} :
     ¬ D.sat (xs.foldr (consList h) (botList h)) (listBox h a) := by

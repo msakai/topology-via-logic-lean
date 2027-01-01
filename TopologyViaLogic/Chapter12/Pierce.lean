@@ -154,8 +154,8 @@ def decomposition (e : CentralIdempotent R) :
         f.1 * (r + s) * f.1 = f.1 * r * f.1 + f.1 * s * f.1 := by rw [mul_add, add_mul]
     exact Prod.ext (Subtype.ext (key e)) (Subtype.ext (key eᶜ))
 
-/-- A decomposition of `R` as a direct product gives a central idempotent. That the decomposition is
-recovered from it up to isomorphism is not shown. -/
+/-- A decomposition of `R` as a direct product gives a central idempotent. The
+decomposition is recovered from it up to isomorphism; see `decomposition_ofDecomposition`. -/
 def ofDecomposition {S : Type v} {T : Type w} [Ring S] [Ring T] (f : R ≃+* S × T) :
     CentralIdempotent R :=
   ⟨f.symm (1, 0), by rw [← map_mul]; simp, fun r => f.injective (by simp [Prod.ext_iff])⟩
@@ -163,6 +163,56 @@ def ofDecomposition {S : Type v} {T : Type w} [Ring S] [Ring T] (f : R ≃+* S �
 /-- The idempotent of the decomposition given by `e` is `e` again. -/
 theorem ofDecomposition_decomposition (e : CentralIdempotent R) :
     ofDecomposition e.decomposition = e := ext (add_zero e.1)
+
+section Recover
+
+variable {S : Type v} {T : Type w} [Ring S] [Ring T] (f : R ≃+* S × T)
+
+theorem apply_ofDecomposition : f (ofDecomposition f).1 = (1, 0) := f.apply_symm_apply _
+
+theorem apply_ofDecomposition_compl : f (ofDecomposition f)ᶜ.1 = (0, 1) := by
+  rw [val_compl, map_sub, map_one, apply_ofDecomposition]
+  simp [Prod.ext_iff]
+
+/-- The first factor of a decomposition of `R` is `eR`, for the corresponding idempotent `e`. -/
+def cornerEquivFst : (ofDecomposition f).isIdempotentElem.Corner ≃+* S where
+  toFun x := (f x.1).1
+  invFun s := ⟨f.symm (s, 0), f.symm (s, 0), f.injective (by simp [apply_ofDecomposition])⟩
+  left_inv x := Subtype.ext <| f.injective <| by
+    have h := congrArg f ((ofDecomposition f).eq_mul_of_mem_corner x)
+    rw [map_mul, apply_ofDecomposition] at h
+    simpa [Prod.ext_iff, eq_comm] using h
+  right_inv s := by simp
+  map_mul' x y := congrArg Prod.fst (map_mul f x.1 y.1)
+  map_add' x y := congrArg Prod.fst (map_add f x.1 y.1)
+
+/-- The second factor of a decomposition of `R` is `(1 - e)R`, for the corresponding idempotent
+`e`. -/
+def cornerEquivSnd : (ofDecomposition f)ᶜ.isIdempotentElem.Corner ≃+* T where
+  toFun x := (f x.1).2
+  invFun t := ⟨f.symm (0, t), f.symm (0, t), f.injective <| by
+    simp [apply_ofDecomposition, Prod.ext_iff]⟩
+  left_inv x := Subtype.ext <| f.injective <| by
+    have h := congrArg f ((ofDecomposition f)ᶜ.eq_mul_of_mem_corner x)
+    rw [map_mul, apply_ofDecomposition_compl] at h
+    simpa [Prod.ext_iff, eq_comm] using h
+  right_inv t := by simp
+  map_mul' x y := congrArg Prod.snd (map_mul f x.1 y.1)
+  map_add' x y := congrArg Prod.snd (map_add f x.1 y.1)
+
+/-- A decomposition of `R` as a direct product is recovered from its central idempotent, up to
+isomorphisms of the two factors. -/
+theorem decomposition_ofDecomposition :
+    (ofDecomposition f).decomposition.trans
+      ((cornerEquivFst f).prodCongr (cornerEquivSnd f)) = f :=
+  RingEquiv.ext fun r => by
+    refine Prod.ext ?_ ?_
+    · change (f ((ofDecomposition f).1 * r * (ofDecomposition f).1)).1 = (f r).1
+      simp [apply_ofDecomposition]
+    · change (f ((ofDecomposition f)ᶜ.1 * r * (ofDecomposition f)ᶜ.1)).2 = (f r).2
+      simp [apply_ofDecomposition]
+
+end Recover
 
 end CentralIdempotent
 

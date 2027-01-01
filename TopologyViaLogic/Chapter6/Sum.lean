@@ -119,6 +119,39 @@ def infHom (a : C) : FrameHom C (Set.Iic a) where
     rw [Set.Iic.coe_sSup, Set.image_image]
     exact sSup_inf_eq.trans sSup_image.symm
 
+/-- The up-set of an element of a frame is a complete lattice. Its joins are those of the frame,
+except for the empty join, which is `a`. -/
+instance instCompleteLatticeIci (a : C) : CompleteLattice (Set.Ici a) :=
+  { (inferInstance : Lattice (Set.Ici a)), (inferInstance : BoundedOrder (Set.Ici a)) with
+    sSup := fun S => ⟨a ⊔ sSup (Subtype.val '' S), le_sup_left⟩
+    sInf := fun S => ⟨sInf (Subtype.val '' S), le_sInf (Set.forall_mem_image.2 fun x _ => x.2)⟩
+    isLUB_sSup := fun _ => ⟨fun x hx => le_sup_of_le_right (le_sSup ⟨x, hx, rfl⟩),
+      fun x hx => sup_le x.2 (sSup_le (Set.forall_mem_image.2 fun _ hy => hx hy))⟩
+    isGLB_sInf := fun _ => ⟨fun x hx => sInf_le ⟨x, hx, rfl⟩,
+      fun _ hx => le_sInf (Set.forall_mem_image.2 fun _ hy => hx hy)⟩ }
+
+/-- The up-set of an element of a frame is a frame. -/
+instance instFrameIci (a : C) : Frame (Set.Ici a) := .ofMinimalAxioms
+  { inf_sSup_le_iSup_inf := fun b S => by
+      rw [← Subtype.coe_le_coe]
+      change b.1 ⊓ (a ⊔ sSup (Subtype.val '' S)) ≤ _
+      rw [inf_sup_left, inf_sSup_eq, iSup_image]
+      refine sup_le (inf_le_right.trans (Subtype.property _)) (iSup₂_le fun c hc => ?_)
+      exact Subtype.coe_le_coe.2 (le_iSup₂ (f := fun c (_ : c ∈ S) => b ⊓ c) c hc) }
+
+/-- The frame homomorphism `x ↦ x ⊔ a` onto `↑a`. -/
+def supHom (a : C) : FrameHom C (Set.Ici a) where
+  toFun b := ⟨b ⊔ a, le_sup_right⟩
+  map_inf' b c := Subtype.ext (sup_inf_right b c a)
+  map_top' := Subtype.ext (top_sup_eq a)
+  map_sSup' S := Subtype.ext <| by
+    change sSup S ⊔ a = a ⊔ sSup (Subtype.val '' _)
+    rw [Set.image_image, sup_comm]
+    refine le_antisymm (sup_le_sup_left (sSup_le fun b hb =>
+      le_sup_left.trans (le_sSup (Set.mem_image_of_mem (fun x => x ⊔ a) hb))) a)
+      (sup_le le_sup_left (sSup_le (Set.forall_mem_image.2 fun b hb => ?_)))
+    exact sup_le (le_sup_of_le_right (le_sSup hb)) le_sup_left
+
 /-- A frame homomorphism with `g a = ⊤` restricts to `↓a`. -/
 def restrictIic (a : C) (g : FrameHom C B) (h : g a = ⊤) : FrameHom (Set.Iic a) B where
   toFun b := g b.1

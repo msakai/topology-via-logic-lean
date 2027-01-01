@@ -269,8 +269,29 @@ theorem le_of_forall_of_le {h k : FrameHom (Fr R) B} (H : ∀ g, h (Fr.of R g) �
 
 end Fr
 
+/-- An order isomorphism of frames, as a frame homomorphism. -/
+def frameHomOfOrderIso {A : Type v} {B : Type w} [Frame A] [Frame B] (e : A ≃o B) :
+    FrameHom A B where
+  toFun := e
+  map_inf' := e.map_inf
+  map_top' := e.map_top
+  map_sSup' S := by rw [e.map_sSup, sSup_image]
+
+/-- Two frame homomorphisms inverse to each other give an order isomorphism. -/
+def orderIsoOfInverse {A : Type v} {B : Type w} [Frame A] [Frame B] (f : FrameHom A B)
+    (g : FrameHom B A) (h1 : g.comp f = .id A) (h2 : f.comp g = .id B) : A ≃o B where
+  toFun := f
+  invFun := g
+  left_inv := DFunLike.congr_fun h1
+  right_inv := DFunLike.congr_fun h2
+  map_rel_iff' {a b} := ⟨fun h => by
+    have := OrderHomClass.mono g h
+    exact (DFunLike.congr_fun h1 a).symm.trans_le (this.trans_eq (DFunLike.congr_fun h1 b)),
+    fun h => OrderHomClass.mono f h⟩
+
 /-- Definition 4.3.4, for frames. `A` is presented by `⟨G | R⟩` via `γ` if `γ` validates the
-relations and the induced map from `Fr R` is bijective. -/
+relations and the induced map from `Fr R` is bijective. The book uses the universal property
+instead; `isPresentedBy_iff_existsUnique` shows that this is equivalent. -/
 def IsPresentedBy {A : Type w} [Frame A] (R : FreeFrame G → FreeFrame G → Prop) (γ : G → A) :
     Prop :=
   ∃ h : Validates R γ, Function.Bijective (Fr.lift γ h)
@@ -331,6 +352,32 @@ theorem IsPresentedBy.comp_bijective {C : Type v} [Frame C] (hγ : IsPresentedBy
   have e : Fr.lift (f ∘ γ) h' = f.comp (Fr.lift γ h) := Fr.hom_ext fun g =>
     (Fr.lift_of _ h' g).trans (congrArg f (Fr.lift_of γ h g)).symm
   exact ⟨h', e ▸ hf.comp hb⟩
+
+/-- Definition 4.3.4 in the form of the book, for frames: `A` is presented by `⟨G | R⟩` iff it is a
+model of the presentation, and has a unique homomorphism to every other model that respects the
+generators. The models range over the universe of `A` and `G`;
+`IsPresentedBy.existsUnique_lift` gives the property for models in any universe. -/
+theorem isPresentedBy_iff_existsUnique {A : Type u} [Frame A] {γ : G → A} :
+    IsPresentedBy R γ ↔ Validates R γ ∧ ∀ (B : Type u) [Frame B] (φ : G → B), Validates R φ →
+      ∃! f : FrameHom A B, ∀ g, f (γ g) = φ g := by
+  refine ⟨fun h => ⟨h.1, fun B _ φ hφ => h.existsUnique_lift φ hφ⟩, fun ⟨h, H⟩ => ?_⟩
+  obtain ⟨k, hk, -⟩ := H (Fr R) (Fr.of R) Fr.validates_of
+  have e : (Fr.lift γ h).comp k = .id A := (H A γ h).unique
+    (fun g => (congrArg (Fr.lift γ h) (hk g)).trans (Fr.lift_of γ h g)) fun _ => rfl
+  exact .of_inverse h k hk (DFunLike.congr_fun e)
+
+/-- Proposition 4.3.5, for frames. The frame presented by generators and relations is unique up to
+isomorphism, and there is only one isomorphism that respects the generators. -/
+theorem IsPresentedBy.existsUnique_orderIso {A' : Type v} [Frame A'] {γ' : G → A'}
+    (hγ : IsPresentedBy R γ) (hγ' : IsPresentedBy R γ') : ∃! e : A ≃o A', ∀ g, e (γ g) = γ' g := by
+  obtain ⟨f, hf, hf'⟩ := hγ.existsUnique_lift γ' hγ'.1
+  obtain ⟨k, hk, -⟩ := hγ'.existsUnique_lift γ hγ.1
+  have h1 : k.comp f = .id A := (hγ.existsUnique_lift γ hγ.1).unique
+    (fun g => (congrArg k (hf g)).trans (hk g)) fun _ => rfl
+  have h2 : f.comp k = .id A' := (hγ'.existsUnique_lift γ' hγ'.1).unique
+    (fun g => (congrArg f (hk g)).trans (hf g)) fun _ => rfl
+  refine ⟨orderIsoOfInverse f k h1 h2, hf, fun e he => OrderIso.ext (funext fun a => ?_)⟩
+  exact DFunLike.congr_fun (hf' (frameHomOfOrderIso e) he) a
 
 end Universal
 

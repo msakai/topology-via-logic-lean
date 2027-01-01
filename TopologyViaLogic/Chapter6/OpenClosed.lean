@@ -216,6 +216,13 @@ theorem kerNucleus_infHom : kerNucleus (infHom U) = openNucleus U :=
     rw [le_kerNucleus_iff, le_openNucleus_iff]
     exact le_inf_iff.trans (and_iff_left inf_le_right)
 
+/-- Exercise 5. `c(U)` as a homomorphic image of `A`: the map `a ↦ a ⊔ U` onto the elements above
+`U`. -/
+theorem kerNucleus_supHom : kerNucleus (supHom U) = closedNucleus U :=
+  Nucleus.ext fun a => eq_of_forall_le_iff fun b => by
+    rw [le_kerNucleus_iff, le_closedNucleus_iff]
+    exact sup_le_iff.trans (and_iff_left le_sup_right)
+
 /-- Exercise 5. `o(U)` as a congruence. -/
 theorem openNucleus_eq_iff : openNucleus U a = openNucleus U b ↔ a ⊓ U = b ⊓ U := by
   rw [← kerNucleus_infHom, kerNucleus_eq_iff]

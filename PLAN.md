@@ -105,7 +105,7 @@ Lean と Mathlib は v4.37.1 に固定している。
 | 節 | ファイル | 状態 |
 |---|---|---|
 | 4.4 | `TopologyViaLogic/Chapter4/Coverage.lean` | 定理4.4.2(C-イデアルのフレームとその普遍性)まで済 |
-| 4.4 | `TopologyViaLogic/Chapter4/Presentation.lean` | 済。`Fr⟨G\|R⟩` は自由フレームの商として定義し、C-イデアルのフレームが対応する表示を持つことを示した |
+| 4.4 | `TopologyViaLogic/Chapter4/Presentation.lean` | 済。`Fr⟨G\|R⟩` は自由フレームの商として定義し、C-イデアルのフレームが対応する表示を持つことを示した。定義4.3.4 は `Fr⟨G\|R⟩` からの写像の全単射性で定義し、本書の普遍性による形との同値と、命題4.3.5(同型を除く一意性)も示した |
 | 5.1–5.2 | `TopologyViaLogic/Chapter5/System.lean` | 定義はすべて済。例5.1.6 は `Space.lean` にある |
 | 5.1–5.2 | `TopologyViaLogic/Chapter5/Examples.lean` | 例5.1.2〜5.1.5 と 5.2.2。プログラムは小さな言語とそのステップ実行で表した。例5.1.4・5.1.5 のフレームは3.7節の準基による表示で定義した |
 | 5.3 | `TopologyViaLogic/Chapter5/Space.lean` | 済。定理5.3.2は非形式的な主張なので対象外 |
@@ -121,7 +121,7 @@ Lean と Mathlib は v4.37.1 に固定している。
 | 6.4 | `TopologyViaLogic/Chapter6/NonSpatialProduct.lean` | 済。空間的でない積の反例。本書は文献を引くだけなので、実数直線の有理数全体と無理数全体の積を使い、空でない Hausdorff 空間の互いに交わらない稠密部分空間について一般に示した |
 | 6章 演習1・2 | `TopologyViaLogic/Chapter6/Assembly.lean` | 済。演習1の A′ は `Nucleus A` とし、系6.2.5 の C-イデアルのフレームについても同じ表示を示した。regular epi についての小さい活字の注意は扱わない |
 | 6章 演習3・4 | `TopologyViaLogic/Chapter6/RegularOpens.lean` | 済。演習4 は記号が2つ以上の任意の集合について示した(記号が1つだと成り立たない)。第3章の演習4 のうち二重否定の部分を含む |
-| 6章 演習5・6 | `TopologyViaLogic/Chapter6/OpenClosed.lean` | 済。演習6 は答えが一つに定まらない問いなので、核・合同・合同前順序・不動点・準同型像・関係の各記述について、主な演算をまとめた(すべての組み合わせではなく、C-イデアルでの記述は扱わない)。演習5 の `c(U)` は、準同型像としての記述 `a ↦ a ⊔ U` を独立した定理にはしていない |
+| 6章 演習5・6 | `TopologyViaLogic/Chapter6/OpenClosed.lean` | 済。演習6 は答えが一つに定まらない問いなので、核・合同・合同前順序・不動点・準同型像・関係の各記述について、主な演算をまとめた(すべての組み合わせではなく、C-イデアルでの記述は扱わない) |
 | 6章 演習7・9・10 | `TopologyViaLogic/Chapter6/TensorIso.lean` | 済。演習7 の対称モノイダル圏についての注意は扱わない。演習9 は、各点が最小の開をもつ系の積が空間的であることから導いた |
 | 6章 演習8 | `TopologyViaLogic/Chapter6/Plane.lean` | 済。第1章の「境界点を含まない集合」という説明を、ユークリッド距離で定式化した |
 | 6章 演習11 | `TopologyViaLogic/Chapter6/Cantor.lean` | 済。空間的であることは、有限列を一つずつ伸ばす議論で示した。点の空間が積空間 `ℕ → Bool` であることも示した |
@@ -150,8 +150,8 @@ Lean と Mathlib は v4.37.1 に固定している。
 | 11.2 | `TopologyViaLogic/Chapter11/Smyth.lean` | 済。定理11.2.2、命題11.2.3、命題11.2.5 は ΩD が coherent であることだけを仮定する(命題11.2.5 では E に仮定は要らない)。命題11.2.4 の束演算は前順序集合での上限・下限として述べた |
 | 11.3 | `TopologyViaLogic/Chapter11/Hoare.lean` | 済。命題11.3.3 は閉集合ではなく (ΩD)ᵒᵖ の分配則として、coprime を使って示した |
 | 11.4 | `TopologyViaLogic/Chapter11/Plotkin.lean`、`TopologyViaLogic/Chapter11/PlotkinUnion.lean` | 済。定理11.4.3、命題11.4.6、命題11.4.8 は D が spectral なら成り立つ。定理11.4.4 の二段の帰納法は、点(Plotkin 集合)から coprime を選ぶ議論に置き換えた |
-| 11.5 | `TopologyViaLogic/Chapter11/Lists.lean`、`TopologyViaLogic/Chapter11/ListDomain.lean`、`TopologyViaLogic/Chapter11/ListBilimit.lean`、`TopologyViaLogic/Chapter11/PlotkinHoare.lean` | 済。命題11.5.1 は領域方程式の任意の解について示し、解はリストの空間として具体的に構成した。それが bilimit 解かつ始対象であること、A が spectral algebraic(strongly algebraic)ならこの解もそうであることも示した。P_PH が spectral algebraic であることも示した。第11章の演習は未着手 |
-| 12.1 | `TopologyViaLogic/Chapter12/Pierce.lean` | 済。中心冪等元と環の直積分解の間の両方向の写像と、冪等元から始めた往復が元に戻ること(直積分解から始めた往復が同型を除いて元に戻ることは示していない)、E(R) が Pierce スペクトルの clopen 全体と同型であることも示した |
+| 11.5 | `TopologyViaLogic/Chapter11/Lists.lean`、`TopologyViaLogic/Chapter11/ListDomain.lean`、`TopologyViaLogic/Chapter11/ListBilimit.lean`、`TopologyViaLogic/Chapter11/PlotkinHoare.lean` | 済。命題11.5.1 は領域方程式の任意の解について示し、解はリストの空間として具体的に構成した。`□a` を満たすのは、要素がすべて `a` を満たすnil で終わる有限リストだけであることも、任意の解について示した。それが bilimit 解かつ始対象であること、A が spectral algebraic(strongly algebraic)ならこの解もそうであることも示した。P_PH が spectral algebraic であることも示した。第11章の演習は未着手 |
+| 12.1 | `TopologyViaLogic/Chapter12/Pierce.lean` | 済。中心冪等元と環の直積分解の対応(直積分解は、因子の同型を除いて復元される)、E(R) が Pierce スペクトルの clopen 全体と同型であることも示した |
 | 12.2 | `TopologyViaLogic/Chapter12/Quantale.lean`、`TopologyViaLogic/Chapter12/Zariski.lean` | 済。quantale は Mathlib の `IsQuantale`、普遍フレームは合同関係による商。Mathlib の `PrimeSpectrum` と同相であることも示した。冒頭で触れられている Hochster の定理は対象外(本書でも引用のみ) |
 | 12.3 | `TopologyViaLogic/Chapter12/MatrixIdeal.lean`、`TopologyViaLogic/Chapter12/FieldSpectrum.lean`、`TopologyViaLogic/Chapter12/SingularMatrices.lean` | 済。補題12.3.3 は Cohn の本に頼らず、行・列の基本変形から直接示した。体への準同型が素な行列イデアルを与えることも示したが、その逆(Cohn の定理)は本書でも引用のみなので対象外。第12章の演習は未着手 |
 

@@ -114,14 +114,14 @@ Lean と Mathlib は v4.37.1 に固定している。
 | 3.7 | `TopologyViaLogic/Chapter5/KahnPresentation.lean` | 済。準基 `sₙ = b` と本書の公理 (*)・(†) が Kahn 領域のフレームを表示することを、任意の記号集合について示した |
 | 5.5 | `TopologyViaLogic/Chapter5/Sober.lean` | 済 |
 | 6.1 | `TopologyViaLogic/Chapter6/Subsystem.lean` | 済。部分空間の位相は、本書の「finest」を「coarsest」と読み替えた(下記) |
-| 6.2 | `TopologyViaLogic/Chapter6/Sublocale.lean` | 済。定理6.2.9の各表示は、それぞれ `Nucleus A` と比較した((ii) は命題6.2.2の形) |
+| 6.2 | `TopologyViaLogic/Chapter6/Sublocale.lean` | 済。定理6.2.9の各表示は、それぞれ `Nucleus A` と比較した((ii) は命題6.2.2の形)。定理6.2.7 は本書の coverage による構成ではなく Mathlib の `Nucleus` の不動点のフレームで示したので、その構成のための補題6.2.7.1 は形式化していない |
 | 6.3 | `TopologyViaLogic/Chapter6/Sum.lean` | 済。命題6.3.4は任意個の分解に一般化した。相補的な対は添字が `Bool` の場合 |
 | 6.4 | `TopologyViaLogic/Chapter6/Product.lean` | 済。積空間 `X × Y` が `Spat` で得られることも示した |
 | 6.4 | `TopologyViaLogic/Chapter6/GeneralProduct.lean` | 済。任意の族の積。本書の素描と違い、準基 `(i, a)` で表示した |
 | 6.4 | `TopologyViaLogic/Chapter6/NonSpatialProduct.lean` | 済。空間的でない積の反例。本書は文献を引くだけなので、実数直線の有理数全体と無理数全体の積を使い、空でない Hausdorff 空間の互いに交わらない稠密部分空間について一般に示した |
 | 6章 演習1・2 | `TopologyViaLogic/Chapter6/Assembly.lean` | 済。演習1の A′ は `Nucleus A` とし、系6.2.5 の C-イデアルのフレームについても同じ表示を示した。regular epi についての小さい活字の注意は扱わない |
 | 6章 演習3・4 | `TopologyViaLogic/Chapter6/RegularOpens.lean` | 済。演習4 は記号が2つ以上の任意の集合について示した(記号が1つだと成り立たない)。第3章の演習4 のうち二重否定の部分を含む |
-| 6章 演習5・6 | `TopologyViaLogic/Chapter6/OpenClosed.lean` | 済。演習6 は答えが一つに定まらない問いなので、核・合同・合同前順序・不動点・準同型像・関係の各記述での演算をまとめた |
+| 6章 演習5・6 | `TopologyViaLogic/Chapter6/OpenClosed.lean` | 済。演習6 は答えが一つに定まらない問いなので、核・合同・合同前順序・不動点・準同型像・関係の各記述について、主な演算をまとめた(すべての組み合わせではなく、C-イデアルでの記述は扱わない)。演習5 の `c(U)` は、準同型像としての記述 `a ↦ a ⊔ U` を独立した定理にはしていない |
 | 6章 演習7・9・10 | `TopologyViaLogic/Chapter6/TensorIso.lean` | 済。演習7 の対称モノイダル圏についての注意は扱わない。演習9 は、各点が最小の開をもつ系の積が空間的であることから導いた |
 | 6章 演習8 | `TopologyViaLogic/Chapter6/Plane.lean` | 済。第1章の「境界点を含まない集合」という説明を、ユークリッド距離で定式化した |
 | 6章 演習11 | `TopologyViaLogic/Chapter6/Cantor.lean` | 済。空間的であることは、有限列を一つずつ伸ばす議論で示した。点の空間が積空間 `ℕ → Bool` であることも示した |
@@ -131,11 +131,11 @@ Lean と Mathlib は v4.37.1 に固定している。
 | 7.3 | `TopologyViaLogic/Chapter7/Scott.lean` | 済。Mathlib の `Topology.scott` を使い、開集合が本書の定義と一致することを示した。演習5を含む |
 | 8.1 | `TopologyViaLogic/Chapter8/ScottOpenFilter.lean` | 済 |
 | 8.2 | `TopologyViaLogic/Chapter8/HofmannMislove.lean` | 済。定理8.2.6は連言・選言を集合の共通部分・和集合として定式化した。(i) の分配則は集合演算の分配則に帰着するため、独立した定理にはしていない |
-| 8.3 | `TopologyViaLogic/Chapter8/Reals.lean` | 済。標準的な定理なので、本書のコンパクト性と Mathlib の `IsCompact` の一致を示し、証明は Mathlib のものを使った |
+| 8.3 | `TopologyViaLogic/Chapter8/Reals.lean` | 済。標準的な定理なので、本書のコンパクト性と Mathlib の `IsCompact` の一致を示し、証明は Mathlib のものを使った。定理8.3.6 には本書にない仮定 `x ≤ y` を加えた(下記) |
 | 8.4 | `TopologyViaLogic/Chapter8/BitStreams.lean` | 済。任意の記号集合上の Kahn 領域で示した(命題8.4.2は有限集合に限る) |
 | 8.5 | `TopologyViaLogic/Chapter8/CompactProduct.lean` | 済。定理8.5.8などは、空間でなく系について述べた。無限積の Tychonoff は対象外(本書でも引用のみ) |
 | 8.6 | `TopologyViaLogic/Chapter8/FunctionSpace.lean` | 済。関数空間の点が連続写像であること(定理8.6.2)と、評価写像の連続性(命題8.6.3)。演習は未着手 |
-| 9.1 | `TopologyViaLogic/Chapter9/Algebraic.lean` | 済。`Idl(P)` は Mathlib の `Order.Ideal`、compact 元は `IsCompactElement`(定義が本書と一致)を使った |
+| 9.1 | `TopologyViaLogic/Chapter9/Algebraic.lean` | 済。`Idl(P)` は Mathlib の `Order.Ideal`、compact 元は `IsCompactElement`(定義が本書と一致)を使った。命題9.1.6 の一般形(存在する有限の結び)は `TopologyViaLogic/Chapter10/ScottDomains.lean` の `isCompactElement_of_isLUB` |
 | 9.2 | `TopologyViaLogic/Chapter9/Spectral.lean` | 済。定理9.2.2は3条件の同値として示した。空間については Mathlib の `SpectralSpace` との同値も示した。spectral locale と分配束の圏の双対性は `TopologyViaLogic/Chapter9/Categories.lean` にあり、射は compact open を保つ写像に限る |
 | 9.3 | `TopologyViaLogic/Chapter9/Coprime.lean`、`TopologyViaLogic/Chapter9/StoneDuality.lean` | 済。定理9.3.8は対象の対応と射の全単射として述べ、圏同値は `TopologyViaLogic/Chapter9/Categories.lean` で示した。命題9.3.5は本書の「spectral」を「spectral algebraic」に直した(分解の存在に必要) |
 | 9.4 | `TopologyViaLogic/Chapter9/Countability.lean` | 済。定理9.4.2も対象の対応と射の全単射として述べ、圏同値(Mathlib の `FinPartOrd` を使用)は `TopologyViaLogic/Chapter9/Categories.lean` で示した |
@@ -145,13 +145,13 @@ Lean と Mathlib は v4.37.1 に固定している。
 | 10.4 | `TopologyViaLogic/Chapter10/Sums.lean` | 済。普遍性は disjoint sum について示した。coalesced sum は bottom の選択を引数に取る |
 | 10.5 | `TopologyViaLogic/Chapter10/FunctionSpaces.lean`、`TopologyViaLogic/Chapter10/ScottDomains.lean` | 済。例10.5.2 は10.7節のファイルにある。積・持ち上げ・coalesced sum・関数空間で閉じることも示した(冪領域は第11章) |
 | 10.6 | `TopologyViaLogic/Chapter10/MubClosure.lean`、`TopologyViaLogic/Chapter10/StronglyAlgebraic.lean`、`TopologyViaLogic/Chapter10/IcdClosed.lean` | 済。定理10.6.7 は補題10.6.6 からではなく点の側(階段関数)で示し、命題10.6.3 の König の補題は昇鎖条件による帰納法に置き換えた。補題10.6.6、表示、coprime の記述は別に示した |
-| 10.7 | `TopologyViaLogic/Chapter10/DomainEquations.lean`、`TopologyViaLogic/Chapter10/ReflectiveEmbedding.lean`、`TopologyViaLogic/Chapter10/InverseLimit.lean`、`TopologyViaLogic/Chapter10/Bilimit.lean`、`TopologyViaLogic/Chapter10/SFP.lean`、`TopologyViaLogic/Chapter10/RecursiveDomains.lean` | 済。`D ≅ [D → D]⊥` を含む領域方程式を bilimit で解き、解が始対象であることを示した。演習7〜10・12・15 は済み(演習15 は dcpo ではなく locale のクラスについて、関手の連続性は演習16 のように写像の有向な結びの保存として述べた)。演習11 は ΩD を dcpo とみなす後半、演習13 は filtered category への一般化を除く。演習16 は関数空間の連続性、演習6 は strongly algebraic locale が持ち上げ・積・disjoint sum で閉じることだけを示した。演習14(dcpo の圏での bilimit)と演習1〜5 は未着手 |
+| 10.7 | `TopologyViaLogic/Chapter10/DomainEquations.lean`、`TopologyViaLogic/Chapter10/ReflectiveEmbedding.lean`、`TopologyViaLogic/Chapter10/InverseLimit.lean`、`TopologyViaLogic/Chapter10/Bilimit.lean`、`TopologyViaLogic/Chapter10/SFP.lean`、`TopologyViaLogic/Chapter10/RecursiveDomains.lean` | 済。`D ≅ [D → D]⊥` を含む領域方程式を bilimit で解き、解が始対象であることを示した。演習7〜10・12・15 は済み(演習15 は dcpo ではなく locale のクラスについて、関手の連続性は演習16 のように写像の有向な結びの保存として述べた)。演習11 は ΩD を dcpo とみなす後半、演習13 は filtered category への一般化を除く。演習16 は関数空間の連続性、演習6 は strongly algebraic locale が持ち上げ・積・disjoint sum で閉じることだけを示した。演習3 は、Scott domain が strongly algebraic であること(`IsScottDomain.isStronglyAlgebraic`)として済み。演習14(dcpo の圏での bilimit)と演習1・2・4・5 は未着手 |
 | 11.1 | `TopologyViaLogic/Chapter11/Orders.lean` | 済。有限集合の前順序と、そのイデアル完備化を扱う共通の補題も含む |
 | 11.2 | `TopologyViaLogic/Chapter11/Smyth.lean` | 済。定理11.2.2、命題11.2.3、命題11.2.5 は ΩD が coherent であることだけを仮定する(命題11.2.5 では E に仮定は要らない)。命題11.2.4 の束演算は前順序集合での上限・下限として述べた |
 | 11.3 | `TopologyViaLogic/Chapter11/Hoare.lean` | 済。命題11.3.3 は閉集合ではなく (ΩD)ᵒᵖ の分配則として、coprime を使って示した |
 | 11.4 | `TopologyViaLogic/Chapter11/Plotkin.lean`、`TopologyViaLogic/Chapter11/PlotkinUnion.lean` | 済。定理11.4.3、命題11.4.6、命題11.4.8 は D が spectral なら成り立つ。定理11.4.4 の二段の帰納法は、点(Plotkin 集合)から coprime を選ぶ議論に置き換えた |
 | 11.5 | `TopologyViaLogic/Chapter11/Lists.lean`、`TopologyViaLogic/Chapter11/ListDomain.lean`、`TopologyViaLogic/Chapter11/ListBilimit.lean`、`TopologyViaLogic/Chapter11/PlotkinHoare.lean` | 済。命題11.5.1 は領域方程式の任意の解について示し、解はリストの空間として具体的に構成した。それが bilimit 解かつ始対象であること、A が spectral algebraic(strongly algebraic)ならこの解もそうであることも示した。P_PH が spectral algebraic であることも示した。第11章の演習は未着手 |
-| 12.1 | `TopologyViaLogic/Chapter12/Pierce.lean` | 済。中心冪等元と環の直積分解の対応、E(R) が Pierce スペクトルの clopen 全体と同型であることも示した |
+| 12.1 | `TopologyViaLogic/Chapter12/Pierce.lean` | 済。中心冪等元と環の直積分解の間の両方向の写像と、冪等元から始めた往復が元に戻ること(直積分解から始めた往復が同型を除いて元に戻ることは示していない)、E(R) が Pierce スペクトルの clopen 全体と同型であることも示した |
 | 12.2 | `TopologyViaLogic/Chapter12/Quantale.lean`、`TopologyViaLogic/Chapter12/Zariski.lean` | 済。quantale は Mathlib の `IsQuantale`、普遍フレームは合同関係による商。Mathlib の `PrimeSpectrum` と同相であることも示した。冒頭で触れられている Hochster の定理は対象外(本書でも引用のみ) |
 | 12.3 | `TopologyViaLogic/Chapter12/MatrixIdeal.lean`、`TopologyViaLogic/Chapter12/FieldSpectrum.lean`、`TopologyViaLogic/Chapter12/SingularMatrices.lean` | 済。補題12.3.3 は Cohn の本に頼らず、行・列の基本変形から直接示した。体への準同型が素な行列イデアルを与えることも示したが、その逆(Cohn の定理)は本書でも引用のみなので対象外。第12章の演習は未着手 |
 
@@ -162,8 +162,9 @@ Lean と Mathlib は v4.37.1 に固定している。
 本書の誤植と思われる箇所: 定義6.1.1 は部分空間の位相を「包含写像を連続にする finest な位相」とするが、
 22ページの用語(finest は開集合が最も多い)に従えば「coarsest」が正しい。
 命題9.3.5 は D を spectral locale とするが、compact open の coprime 分解が存在するには spectral algebraic が必要である。
+定理8.3.6 は実数 x, y に条件を付けないが、x > y なら区間 [x, y] が空で最大値をとる点がないので、`x ≤ y` が必要である。
 
 本文の第12章まで一通り済んだ。主に残っているもの:
 
-- 各章の演習(第6章の演習1〜12、第7章の演習5と、第10章の演習7〜13・15 の大部分を除く)
+- 各章の演習(第6章の演習1〜12、第7章の演習5、第10章の演習3と演習7〜13・15 の大部分を除く)
 - 4.1〜4.3節の一般の代数理論

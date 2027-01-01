@@ -69,7 +69,9 @@ theorem exists_isGreatest_isLeast {C : Set ℝ} (hC : (ofSpace ℝ).IsCompactSet
   ⟨(isCompactSet_ofSpace_iff.1 hC).exists_isGreatest hne,
     (isCompactSet_ofSpace_iff.1 hC).exists_isLeast hne⟩
 
-/-- Theorem 8.3.6. A continuous function on a closed interval attains its bounds. -/
+/-- Theorem 8.3.6. A continuous function on a closed interval attains its bounds. The book does not
+state the hypothesis `x ≤ y`. It is needed, because for `y < x` the interval is empty and there is
+no `z₀`. -/
 theorem exists_forall_le_of_continuousOn {x y : ℝ} (hxy : x ≤ y) {f : ℝ → ℝ}
     (hf : ContinuousOn f (Set.Icc x y)) : ∃ z₀ ∈ Set.Icc x y, ∀ z ∈ Set.Icc x y, f z ≤ f z₀ :=
   isCompact_Icc.exists_isMaxOn (Set.nonempty_Icc.2 hxy) hf

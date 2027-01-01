@@ -40,8 +40,8 @@ table are in the namespace `TopologyViaLogic`.
 Not formalized:
 
 - most of the exercises. The exceptions include Exercises 1 to 12 of Chapter 6, Exercise 5 of
-  Chapter 7, and most of Exercises 7 to 13 and 15 of Chapter 10, on which the solution of domain
-  equations depends;
+  Chapter 7, and Exercise 3 and most of Exercises 7 to 13 and 15 of Chapter 10. The solution of
+  domain equations depends on the latter;
 - the general theory of algebras in Sections 4.1 to 4.3, which is treated for frames only;
 - Chapter 3 beyond what the later chapters need (Mathlib has most of the order theory), including the
   examples of flat domains and function spaces in Section 3.7;
@@ -57,9 +57,10 @@ from the book.
   the relational form of Definition 5.1.1.
 - Several results are proved in greater generality, or by a different argument. The docstrings say
   so.
-- Two statements were corrected. In Definition 6.1.1, the subspace topology is the coarsest (not the
+- Three statements were corrected. In Definition 6.1.1, the subspace topology is the coarsest (not the
   finest) one that makes the inclusion continuous. In Proposition 9.3.5, the locale has to be spectral
-  algebraic, not just spectral, for the decomposition to exist.
+  algebraic, not just spectral, for the decomposition to exist. Theorem 8.3.6 needs the hypothesis
+  `x ≤ y`, since a function on an empty interval has no maximum.
 
 ## Building
 

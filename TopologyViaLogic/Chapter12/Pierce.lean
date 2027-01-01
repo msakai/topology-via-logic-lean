@@ -154,11 +154,13 @@ def decomposition (e : CentralIdempotent R) :
         f.1 * (r + s) * f.1 = f.1 * r * f.1 + f.1 * s * f.1 := by rw [mul_add, add_mul]
     exact Prod.ext (Subtype.ext (key e)) (Subtype.ext (key eᶜ))
 
-/-- A decomposition of `R` as a direct product gives a central idempotent. -/
+/-- A decomposition of `R` as a direct product gives a central idempotent. That the decomposition is
+recovered from it up to isomorphism is not shown. -/
 def ofDecomposition {S : Type v} {T : Type w} [Ring S] [Ring T] (f : R ≃+* S × T) :
     CentralIdempotent R :=
   ⟨f.symm (1, 0), by rw [← map_mul]; simp, fun r => f.injective (by simp [Prod.ext_iff])⟩
 
+/-- The idempotent of the decomposition given by `e` is `e` again. -/
 theorem ofDecomposition_decomposition (e : CentralIdempotent R) :
     ofDecomposition e.decomposition = e := ext (add_zero e.1)
 

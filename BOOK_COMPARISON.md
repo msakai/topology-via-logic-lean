@@ -12,8 +12,8 @@ File and line references in sections A to E are those of `38d4411`.
 
 - No definition or theorem was found that contradicts the book, and no numbered result was found to
   be claimed in a form that is mathematically wrong.
-- Four statements of the book were missing although the status table did not say so (A1 to A4). A4 is
-  settled and A1 is documented.
+- Four statements of the book were missing although the status table did not say so (A1 to A4). A2
+  and A4 are settled and A1 is documented.
 - Three numbered items were stated in a form that differs from the book (B1 to B3, all settled).
 - `PLAN.md` disagreed with the code in three places (C1 to C3, all settled).
 - The remaining differences are minor (section D), or already explained in a docstring (section E).
@@ -48,7 +48,9 @@ separated sums `(D + E)⊥` among the constructions that preserve Scott domains.
 lifting, coalesced sums and function spaces (`TopologyViaLogic/Chapter10/ScottDomains.lean:379-438`),
 but not separated sums. The result does not follow by composing the existing ones, because a disjoint
 sum of Scott domains is in general not a Scott domain. `PLAN.md` lists the four cases that are proved
-without saying that this one is absent.
+without saying that this one is absent. **Settled:** `IsScottDomain.sepSum`, and
+`not_isScottDomain_add` for the remark that disjoint sums do not preserve Scott domains. In Exercise
+6 only the coalesced sum of strongly algebraic locales remains, as `PLAN.md` now says.
 
 **A3. Second countability (p. 127, end of Section 9.4).** The book remarks that all its domain
 constructions preserve a countable basis. This is proved only for countable limits
@@ -162,5 +164,5 @@ of 1. Exercises 13 and 14 are not formalized, as `PLAN.md` says.
 
 ## Suggested order of work
 
-Two separate developments remain: A2 (separated sums) and A3 (second countability). The unsettled rows
-of section D are optional.
+One separate development remains: A3 (second countability). The unsettled rows of section D are
+optional.

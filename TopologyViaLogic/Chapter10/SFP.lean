@@ -13,8 +13,8 @@ A finite MUB-closed set `M` of compact points gives a reflective embedding of th
 the family of all finite MUB-closed sets this is Exercise 13, and for the closures of the initial
 segments of an enumeration of the compact points it is Exercise 12.
 
-As an application we show that strongly algebraic locales are closed under lifting, products and
-disjoint sums, which is part of Exercise 6.
+As an application we show that strongly algebraic locales are closed under lifting, products, and
+disjoint and separated sums, which is part of Exercise 6.
 
 Exercise 13 also mentions bilimits over filtered categories. We only treat directed sets.
 -/
@@ -376,6 +376,11 @@ theorem IsStronglyAlgebraic.add (hD : D.IsStronglyAlgebraic) (hE : E.IsStronglyA
       inferInstanceAs (Finite ((S.obj p.1).pt ⊕ (S'.obj p.2).pt))
     exact ((hS p.1).1.isSpectralAlgebraic_of_finite.add
       (hS' p.2).1.isSpectralAlgebraic_of_finite).isStronglyAlgebraic_of_finite_pt
+
+/-- Exercise 6, last part: the separated sum of strongly algebraic locales is strongly
+algebraic. -/
+theorem IsStronglyAlgebraic.sepSum (hD : D.IsStronglyAlgebraic) (hE : E.IsStronglyAlgebraic) :
+    (TopSystem.sepSum D E).IsStronglyAlgebraic := (hD.add hE).lift
 
 end Closure
 

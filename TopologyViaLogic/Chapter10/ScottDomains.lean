@@ -7,7 +7,8 @@ public import TopologyViaLogic.Chapter10.FunctionSpaces
 
 A Scott domain is a spectral algebraic locale in which finite meets of compact coprimes are coprime
 or `false`; equivalently its points form a bounded complete algebraic dcpo (Theorem 10.5.4). They
-are closed under function spaces (Theorem 10.5.7), products, lifting and coalesced sums.
+are closed under function spaces (Theorem 10.5.7), products, lifting, and separated and coalesced
+sums, but not under disjoint sums.
 -/
 
 @[expose] public section
@@ -410,29 +411,91 @@ theorem IsScottDomain.prod (hD : D.IsScottDomain) (hE : E.IsScottDomain) :
   · rintro _ ⟨s, hs, rfl⟩
     exact (spec_prod_iff.1 (hz hs)).2
 
+/-- The lifting of a spectral algebraic locale is a Scott domain iff every non-empty set of points
+that is bounded above has a least upper bound. The locale itself need not have a bottom. -/
+theorem IsSpectralAlgebraic.isScottDomain_lift_iff (hD : D.IsSpectralAlgebraic) :
+    (TopSystem.lift D).IsScottDomain ↔
+      ∀ S : Set D.pt, S.Nonempty → BddAbove S → ∃ x, IsLUB S x := by
+  rw [hD.lift.isScottDomain_iff]
+  have hsome {x : D.pt} : ∀ {z : Option D.pt}, (TopSystem.lift D).Spec (some x) z →
+      ∃ y, z = some y := by
+    rintro (_ | y) hz
+    · exact (not_spec_lift_none hz).elim
+    · exact ⟨y, rfl⟩
+  constructor
+  · rintro h S ⟨x₁, hx₁⟩ ⟨u, hu⟩
+    obtain ⟨z, hz⟩ := h (some '' S) ⟨some u, by
+      rintro _ ⟨s, hs, rfl⟩
+      exact spec_lift_some_iff.2 (hu hs)⟩
+    obtain ⟨x, rfl⟩ := hsome (hz.1 ⟨x₁, hx₁, rfl⟩)
+    refine ⟨x, fun s hs => spec_lift_some_iff.1 (hz.1 ⟨s, hs, rfl⟩), fun y hy =>
+      spec_lift_some_iff.1 (hz.2 (?_ : some y ∈ _))⟩
+    rintro _ ⟨s, hs, rfl⟩
+    exact spec_lift_some_iff.2 (hy hs)
+  · rintro h (S : Set (Option D.pt)) ⟨u, hu⟩
+    by_cases hS : ∃ x, some x ∈ S
+    · obtain ⟨x₁, hx₁⟩ := hS
+      obtain ⟨v, rfl⟩ := hsome (hu hx₁)
+      obtain ⟨x, hx⟩ := h {x | some x ∈ S} ⟨x₁, hx₁⟩
+        ⟨v, fun x hx => spec_lift_some_iff.1 (hu hx)⟩
+      refine ⟨some x, ?_, fun z hz => ?_⟩
+      · rintro (_ | s) hs
+        · exact isBottom_lift.spec _
+        · exact spec_lift_some_iff.2 (hx.1 hs)
+      · obtain ⟨y, rfl⟩ := hsome (hz hx₁)
+        exact spec_lift_some_iff.2 (hx.2 fun s hs => spec_lift_some_iff.1 (hz hs))
+    · refine ⟨none, ?_, fun z _ => isBottom_lift.spec z⟩
+      rintro (_ | s) hs
+      · exact .refl _
+      · exact (hS ⟨s, hs⟩).elim
+
 /-- Scott domains are closed under lifting. -/
-theorem IsScottDomain.lift (hD : D.IsScottDomain) : (TopSystem.lift D).IsScottDomain := by
-  refine hD.toIsSpectralAlgebraic.lift.isScottDomain_iff.2 ?_
-  rintro (S : Set (Option D.pt)) ⟨u, hu⟩
-  by_cases h : ∃ x, some x ∈ S
-  · obtain ⟨x₁, hx₁⟩ := h
-    have hsome : ∀ z : Option D.pt, (∀ s ∈ S, (TopSystem.lift D).Spec s z) → ∃ y, z = some y := by
-      rintro (_ | y) hz
-      · exact (not_spec_lift_none (hz _ hx₁)).elim
-      · exact ⟨y, rfl⟩
-    obtain ⟨v, rfl⟩ := hsome u fun s hs => hu hs
-    obtain ⟨x, hx⟩ := hD.isBoundedComplete {x | some x ∈ S}
-      ⟨v, fun x hx => spec_lift_some_iff.1 (hu hx)⟩
-    refine ⟨some x, ?_, fun z hz => ?_⟩
-    · rintro (_ | s) hs
-      · exact isBottom_lift.spec _
-      · exact spec_lift_some_iff.2 (hx.1 hs)
-    · obtain ⟨y, rfl⟩ := hsome z fun s hs => hz hs
-      exact spec_lift_some_iff.2 (hx.2 fun s hs => spec_lift_some_iff.1 (hz hs))
-  · refine ⟨none, ?_, fun z _ => isBottom_lift.spec z⟩
-    rintro (_ | s) hs
-    · exact .refl _
-    · exact (h ⟨s, hs⟩).elim
+theorem IsScottDomain.lift (hD : D.IsScottDomain) : (TopSystem.lift D).IsScottDomain :=
+  hD.toIsSpectralAlgebraic.isScottDomain_lift_iff.2 fun S _ => hD.isBoundedComplete S
+
+/-- Scott domains are closed under separated sums. This does not follow from closure under lifting,
+since the disjoint sum is in general not a Scott domain (`not_isScottDomain_add`). -/
+theorem IsScottDomain.sepSum (hD : D.IsScottDomain) (hE : E.IsScottDomain) :
+    (TopSystem.sepSum D E).IsScottDomain := by
+  refine (hD.toIsSpectralAlgebraic.add hE.toIsSpectralAlgebraic).isScottDomain_lift_iff.2 ?_
+  rintro (S : Set (D.pt ⊕ E.pt)) ⟨s₁, hs₁⟩ ⟨u | u, hu⟩
+  · have hS : ∀ z : D.pt ⊕ E.pt, (add D E).Spec s₁ z → ∃ x, z = .inl x := by
+      rcases s₁ with s₁ | s₁
+      · rintro (x | y) h
+        · exact ⟨x, rfl⟩
+        · exact (not_spec_add_inl_inr h).elim
+      · exact (not_spec_add_inr_inl (hu hs₁)).elim
+    obtain ⟨x, hx⟩ := hD.isBoundedComplete {x | .inl x ∈ S}
+      ⟨u, fun x hx => spec_add_inl_iff.1 (hu hx)⟩
+    refine ⟨.inl x, ?_, fun z hz => ?_⟩
+    · rintro (s | s) hs
+      · exact spec_add_inl_iff.2 (hx.1 hs)
+      · exact (not_spec_add_inr_inl (hu hs)).elim
+    · obtain ⟨y, rfl⟩ := hS z (hz hs₁)
+      exact spec_add_inl_iff.2 (hx.2 fun s hs => spec_add_inl_iff.1 (hz hs))
+  · have hS : ∀ z : D.pt ⊕ E.pt, (add D E).Spec s₁ z → ∃ y, z = .inr y := by
+      rcases s₁ with s₁ | s₁
+      · exact (not_spec_add_inl_inr (hu hs₁)).elim
+      · rintro (x | y) h
+        · exact (not_spec_add_inr_inl h).elim
+        · exact ⟨y, rfl⟩
+    obtain ⟨y, hy⟩ := hE.isBoundedComplete {y | .inr y ∈ S}
+      ⟨u, fun y hy => spec_add_inr_iff.1 (hu hy)⟩
+    refine ⟨.inr y, ?_, fun z hz => ?_⟩
+    · rintro (s | s) hs
+      · exact (not_spec_add_inl_inr (hu hs)).elim
+      · exact spec_add_inr_iff.2 (hy.1 hs)
+    · obtain ⟨x, rfl⟩ := hS z (hz hs₁)
+      exact spec_add_inr_iff.2 (hy.2 fun s hs => spec_add_inr_iff.1 (hz hs))
+
+/-- Scott domains are not closed under disjoint sums: the disjoint sum of two non-empty systems has
+no bottom, and so it is not a Scott domain. -/
+theorem not_isScottDomain_add [Nonempty D.pt] [Nonempty E.pt] :
+    ¬ (TopSystem.add D E).IsScottDomain := fun h => by
+  have : Nonempty (TopSystem.add D E).pt := ⟨.inl (Classical.arbitrary D.pt)⟩
+  obtain ⟨x | y, hz⟩ := h.exists_isBottom
+  · exact not_spec_add_inl_inr (hz.spec (.inr (Classical.arbitrary E.pt)))
+  · exact not_spec_add_inr_inl (hz.spec (.inl (Classical.arbitrary D.pt)))
 
 /-- Scott domains are closed under coalesced sums. -/
 theorem IsScottDomain.coal {x₀ : D.pt} {y₀ : E.pt} (hx₀ : D.IsBottom x₀) (hy₀ : E.IsBottom y₀)

@@ -3,7 +3,7 @@ module
 public import TopologyViaLogic.Chapter10.Lifting
 
 /-!
-# Section 10.4: disjoint and coalesced sums
+# Section 10.4: disjoint, separated and coalesced sums
 
 For two summands it is convenient to have the disjoint sum with opens `ΩD × ΩE`, rather than the
 sum of a family from Section 6.3; `existsUnique_addDesc` is its universal property.
@@ -69,6 +69,21 @@ theorem add_inl_adjoint (a : D.Ω) (U : D.Ω × E.Ω) :
 theorem add_inr_adjoint (b : E.Ω) (U : D.Ω × E.Ω) :
     ((⊥ : D.Ω), b) ≤ U ↔ b ≤ sndFrameHom D.Ω E.Ω U :=
   ⟨fun h => h.2, fun h => ⟨bot_le, h⟩⟩
+
+theorem spec_add_inl_iff {x x' : D.pt} :
+    (add D E).Spec (.inl x) (.inl x') ↔ D.Spec x x' :=
+  ⟨fun h a ha => h (a, ⊥) ha, fun h U hU => h U.1 hU⟩
+
+theorem spec_add_inr_iff {y y' : E.pt} :
+    (add D E).Spec (.inr y) (.inr y') ↔ E.Spec y y' :=
+  ⟨fun h b hb => h (⊥, b) hb, fun h U hU => h U.2 hU⟩
+
+/-- Points of different summands are incomparable. -/
+theorem not_spec_add_inl_inr {x : D.pt} {y : E.pt} : ¬ (add D E).Spec (.inl x) (.inr y) :=
+  fun h => not_sat_bot (D := E) (h (⊤, ⊥) (sat_top (D := D)))
+
+theorem not_spec_add_inr_inl {x : D.pt} {y : E.pt} : ¬ (add D E).Spec (.inr y) (.inl x) :=
+  fun h => not_sat_bot (D := D) (h (⊥, ⊤) (sat_top (D := E)))
 
 theorem IsSpatial.add (hD : D.IsSpatial) (hE : E.IsSpatial) : (TopSystem.add D E).IsSpatial :=
   isSpatial_of_le fun U V h =>
@@ -268,6 +283,18 @@ theorem isPresentedBy_add (hD : D.IsSpectral) (hE : E.IsSpectral) :
       exact exists_inf_of_mem (.inr ⟨k, hk⟩) ((add_inr_adjoint k U).2 hka) hxk
 
 end Disjoint
+
+section Separated
+
+/-- The separated sum `(D + E)⊥`: the disjoint sum with a new bottom. -/
+abbrev sepSum (D : TopSystem.{u, v}) (E : TopSystem.{u₁, v₁}) :
+    TopSystem.{max u u₁, max v v₁} := lift (add D E)
+
+/-- The separated sum of spectral algebraic locales is spectral algebraic. -/
+theorem IsSpectralAlgebraic.sepSum (hD : D.IsSpectralAlgebraic) (hE : E.IsSpectralAlgebraic) :
+    (TopSystem.sepSum D E).IsSpectralAlgebraic := (hD.add hE).lift
+
+end Separated
 
 section Coalesced
 

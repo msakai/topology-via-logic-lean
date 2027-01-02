@@ -53,6 +53,7 @@ public import TopologyViaLogic.Chapter10.InverseLimit
 public import TopologyViaLogic.Chapter10.Bilimit
 public import TopologyViaLogic.Chapter10.SFP
 public import TopologyViaLogic.Chapter10.RecursiveDomains
+public import TopologyViaLogic.Chapter10.Countability
 public import TopologyViaLogic.Chapter11.Orders
 public import TopologyViaLogic.Chapter11.Smyth
 public import TopologyViaLogic.Chapter11.Hoare
@@ -62,6 +63,7 @@ public import TopologyViaLogic.Chapter11.Lists
 public import TopologyViaLogic.Chapter11.ListDomain
 public import TopologyViaLogic.Chapter11.ListBilimit
 public import TopologyViaLogic.Chapter11.PlotkinHoare
+public import TopologyViaLogic.Chapter11.Countability
 public import TopologyViaLogic.Chapter12.Pierce
 public import TopologyViaLogic.Chapter12.Quantale
 public import TopologyViaLogic.Chapter12.Zariski

@@ -14,7 +14,8 @@ the family of all finite MUB-closed sets this is Exercise 13, and for the closur
 segments of an enumeration of the compact points it is Exercise 12.
 
 As an application we show that strongly algebraic locales are closed under lifting, products, and
-disjoint and separated sums, which is part of Exercise 6.
+disjoint and separated sums. With the closure under coalesced sums, which is shown directly with
+MUB-closures, this is the last part of Exercise 6.
 
 Exercise 13 also mentions bilimits over filtered categories. We only treat directed sets.
 -/
@@ -381,6 +382,81 @@ theorem IsStronglyAlgebraic.add (hD : D.IsStronglyAlgebraic) (hE : E.IsStronglyA
 algebraic. -/
 theorem IsStronglyAlgebraic.sepSum (hD : D.IsStronglyAlgebraic) (hE : E.IsStronglyAlgebraic) :
     (TopSystem.sepSum D E).IsStronglyAlgebraic := (hD.add hE).lift
+
+section Coalesced
+
+variable {x₀ : D.pt} {y₀ : E.pt} (hx₀ : D.IsBottom x₀) (hy₀ : E.IsBottom y₀)
+
+/-- The components of a compact point of the coalesced sum are compact. -/
+theorem isCompactElement_of_coal {p : (coal hx₀ hy₀).pt} (hp : IsCompactElement p) :
+    IsCompactElement p.1.1 ∧ IsCompactElement p.1.2 := by
+  obtain ⟨⟨x, y⟩, h⟩ := p
+  constructor
+  · rintro T u ⟨t, ht⟩ hd hu hxu
+    rcases h with h | h
+    · exact ⟨t, ht, h.spec t⟩
+    · let i (t : D.pt) : (coal hx₀ hy₀).pt := ⟨(t, y), .inr h⟩
+      have hi : Monotone i := fun _ _ h => (spec_coal_iff hx₀ hy₀).2 ⟨h, .refl y⟩
+      obtain ⟨_, ⟨s, hs, rfl⟩, hxs⟩ := hp (i '' T) (i u) ⟨_, t, ht, rfl⟩ (hd.image_of_monotone hi)
+        ⟨by rintro _ ⟨s, hs, rfl⟩; exact hi (hu.1 hs), fun z hz => (spec_coal_iff hx₀ hy₀).2
+          ⟨hu.2 fun s hs => ((spec_coal_iff hx₀ hy₀).1 (hz ⟨s, hs, rfl⟩)).1, h.spec _⟩⟩ (hi hxu)
+      exact ⟨s, hs, ((spec_coal_iff hx₀ hy₀).1 hxs).1⟩
+  · rintro T u ⟨t, ht⟩ hd hu hyu
+    rcases h with h | h
+    · let i (t : E.pt) : (coal hx₀ hy₀).pt := ⟨(x, t), .inl h⟩
+      have hi : Monotone i := fun _ _ h => (spec_coal_iff hx₀ hy₀).2 ⟨.refl x, h⟩
+      obtain ⟨_, ⟨s, hs, rfl⟩, hys⟩ := hp (i '' T) (i u) ⟨_, t, ht, rfl⟩ (hd.image_of_monotone hi)
+        ⟨by rintro _ ⟨s, hs, rfl⟩; exact hi (hu.1 hs), fun z hz => (spec_coal_iff hx₀ hy₀).2
+          ⟨h.spec _, hu.2 fun s hs => ((spec_coal_iff hx₀ hy₀).1 (hz ⟨s, hs, rfl⟩)).2⟩⟩ (hi hyu)
+      exact ⟨s, hs, ((spec_coal_iff hx₀ hy₀).1 hys).2⟩
+    · exact ⟨t, ht, h.spec t⟩
+
+/-- The components of a minimal upper bound in the coalesced sum are minimal upper bounds. -/
+theorem isMub_of_coal {T : Set (coal hx₀ hy₀).pt} {p : (coal hx₀ hy₀).pt} (hp : IsMub T p) :
+    IsMub ((fun t => t.1.1) '' T) p.1.1 ∧ IsMub ((fun t => t.1.2) '' T) p.1.2 := by
+  have hub (t) (ht : t ∈ T) := (spec_coal_iff hx₀ hy₀).1 (hp.1 ht)
+  constructor
+  · refine ⟨by rintro _ ⟨t, ht, rfl⟩; exact (hub t ht).1, fun x hx hxp => ?_⟩
+    have h : D.IsBottom x ∨ E.IsBottom p.1.2 := p.2.imp_left fun h a =>
+      ⟨fun ha => (h a).1 (hxp a ha), fun ha => ha ▸ sat_top⟩
+    exact ((spec_coal_iff hx₀ hy₀).1 (hp.2 (y := ⟨(x, p.1.2), h⟩)
+      (fun t ht => (spec_coal_iff hx₀ hy₀).2 ⟨hx ⟨t, ht, rfl⟩, (hub t ht).2⟩)
+      ((spec_coal_iff hx₀ hy₀).2 ⟨hxp, .refl _⟩))).1
+  · refine ⟨by rintro _ ⟨t, ht, rfl⟩; exact (hub t ht).2, fun y hy hyp => ?_⟩
+    have h : D.IsBottom p.1.1 ∨ E.IsBottom y := p.2.imp_right fun h a =>
+      ⟨fun ha => (h a).1 (hyp a ha), fun ha => ha ▸ sat_top⟩
+    exact ((spec_coal_iff hx₀ hy₀).1 (hp.2 (y := ⟨(p.1.1, y), h⟩)
+      (fun t ht => (spec_coal_iff hx₀ hy₀).2 ⟨(hub t ht).1, hy ⟨t, ht, rfl⟩⟩)
+      ((spec_coal_iff hx₀ hy₀).2 ⟨.refl _, hyp⟩))).2
+
+/-- Exercise 6, last part: the coalesced sum of strongly algebraic locales is strongly algebraic.
+Here we argue with MUB-closures: that of a finite set `S` of compact points is contained in the
+product of the MUB-closures of the two projections of `S`. -/
+theorem IsStronglyAlgebraic.coal (hD : D.IsStronglyAlgebraic) (hE : E.IsStronglyAlgebraic) :
+    (TopSystem.coal hx₀ hy₀).IsStronglyAlgebraic := by
+  have hL := hD.toIsSpectralAlgebraic.coal hx₀ hy₀ hE.toIsSpectralAlgebraic
+  refine ⟨hL, fun S hf hS => ?_⟩
+  let _ := hD.localic.specPartialOrder
+  let _ := hE.localic.specPartialOrder
+  let _ := hL.localic.specPartialOrder
+  have hA : ∀ x ∈ (fun s : (TopSystem.coal hx₀ hy₀).pt => s.1.1) '' S, IsCompactElement x := by
+    rintro _ ⟨s, hs, rfl⟩
+    exact (isCompactElement_of_coal hx₀ hy₀ (hS s hs)).1
+  have hB : ∀ y ∈ (fun s : (TopSystem.coal hx₀ hy₀).pt => s.1.2) '' S, IsCompactElement y := by
+    rintro _ ⟨s, hs, rfl⟩
+    exact (isCompactElement_of_coal hx₀ hy₀ (hS s hs)).2
+  have hfin := (hD.finite_mubClosure _ (hf.image _) hA).prod
+    (hE.finite_mubClosure _ (hf.image _) hB)
+  refine (hfin.preimage Subtype.val_injective.injOn).subset (mubClosure_subset ?_ ?_)
+  · exact fun s hs => ⟨subset_mubClosure ⟨s, hs, rfl⟩, subset_mubClosure ⟨s, hs, rfl⟩⟩
+  · intro T hT hTf p hp
+    have h := isMub_of_coal hx₀ hy₀ hp
+    exact ⟨(isMubClosed_mubClosure hD.isCoherentAlgebraic hA).mub _
+        (by rintro _ ⟨t, ht, rfl⟩; exact (hT ht).1) (hTf.image _) _ h.1,
+      (isMubClosed_mubClosure hE.isCoherentAlgebraic hB).mub _
+        (by rintro _ ⟨t, ht, rfl⟩; exact (hT ht).2) (hTf.image _) _ h.2⟩
+
+end Coalesced
 
 end Closure
 

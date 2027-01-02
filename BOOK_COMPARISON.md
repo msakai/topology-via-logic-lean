@@ -49,8 +49,8 @@ lifting, coalesced sums and function spaces (`TopologyViaLogic/Chapter10/ScottDo
 but not separated sums. The result does not follow by composing the existing ones, because a disjoint
 sum of Scott domains is in general not a Scott domain. `PLAN.md` lists the four cases that are proved
 without saying that this one is absent. **Settled:** `IsScottDomain.sepSum`, and
-`not_isScottDomain_add` for the remark that disjoint sums do not preserve Scott domains. In Exercise
-6 only the coalesced sum of strongly algebraic locales remains, as `PLAN.md` now says.
+`not_isScottDomain_add` for the remark that disjoint sums do not preserve Scott domains. The
+rest of Exercise 6, on strongly algebraic locales, is done as well.
 
 **A3. Second countability (p. 127, end of Section 9.4).** The book remarks that all its domain
 constructions preserve a countable basis. This is proved only for countable limits

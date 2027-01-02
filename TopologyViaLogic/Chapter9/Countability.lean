@@ -119,6 +119,30 @@ end FiniteLocale
 def IsSecondCountable (D : TopSystem.{u, v}) : Prop :=
   ∃ B : Set D.Ω, B.Countable ∧ ∀ a, ∃ S ⊆ B, sSup S = a
 
+/-- A countable set of opens is a basis if it suffices to test inequalities between opens on it. -/
+theorem isSecondCountable_iff_le {D : TopSystem.{u, v}} : D.IsSecondCountable ↔
+    ∃ B : Set D.Ω, B.Countable ∧ ∀ a b : D.Ω, (∀ c ∈ B, c ≤ a → c ≤ b) → a ≤ b := by
+  constructor
+  · rintro ⟨B, hB, h⟩
+    refine ⟨B, hB, fun a b hab => ?_⟩
+    obtain ⟨S, hS, rfl⟩ := h a
+    exact sSup_le fun c hc => hab c (hS hc) (le_sSup hc)
+  · rintro ⟨B, hB, h⟩
+    exact ⟨B, hB, fun a => ⟨{c ∈ B | c ≤ a}, Set.sep_subset _ _, le_antisymm
+      (sSup_le fun c hc => hc.2) (h _ _ fun c hc hca => le_sSup ⟨hc, hca⟩)⟩⟩
+
+theorem isSecondCountable_of_finite {D : TopSystem.{u, v}} [Finite D.Ω] : D.IsSecondCountable :=
+  ⟨Set.univ, Set.toFinite _ |>.countable, fun a => ⟨{a}, Set.subset_univ _, sSup_singleton⟩⟩
+
+/-- A frame presented by countably many generators has a countable basis: the finite meets of the
+generators. -/
+theorem _root_.TopologyViaLogic.IsPresentedBy.isSecondCountable {D : TopSystem.{u, v}}
+    {G : Type w} [Countable G] {R : FreeFrame G → FreeFrame G → Prop} {γ : G → D.Ω}
+    (hγ : IsPresentedBy R γ) : D.IsSecondCountable :=
+  ⟨Set.range fun T : Finset G => T.inf γ, Set.countable_range _, fun a =>
+    let ⟨_, h𝒮⟩ := hγ.eq_sSup a
+    ⟨_, Set.image_subset_range _ _, h𝒮.symm⟩⟩
+
 theorem isSecondCountable_ofSpace_iff {X : Type u} [TopologicalSpace X] :
     (ofSpace X).IsSecondCountable ↔ SecondCountableTopology X := by
   constructor

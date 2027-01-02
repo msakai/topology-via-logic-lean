@@ -13,7 +13,7 @@ File and line references in sections A to E are those of `38d4411`.
 - No definition or theorem was found that contradicts the book, and no numbered result was found to
   be claimed in a form that is mathematically wrong.
 - Four statements of the book were missing although the status table did not say so (A1 to A4). A2
-  and A4 are settled and A1 is documented.
+  to A4 are settled and A1 is documented.
 - Three numbered items were stated in a form that differs from the book (B1 to B3, all settled).
 - `PLAN.md` disagreed with the code in three places (C1 to C3, all settled).
 - The remaining differences are minor (section D), or already explained in a docstring (section E).
@@ -56,7 +56,8 @@ without saying that this one is absent. **Settled:** `IsScottDomain.sepSum`, and
 constructions preserve a countable basis. This is proved only for countable limits
 (`TopologyViaLogic/Chapter10/InverseLimit.lean:212`) and countable bilimits
 (`TopologyViaLogic/Chapter10/SFP.lean:45`), not for lifting, products, sums, function spaces or the
-power domains.
+power domains. **Settled:** `TopologyViaLogic/Chapter10/Countability.lean` and
+`TopologyViaLogic/Chapter11/Countability.lean` treat all of them, and the domain of lists.
 
 **A4. Infinite lists and `□a` (pp. 177-178).** According to the book, a list satisfies `□a` only if it
 is terminated and finite. The code covers terminated lists (`sat_foldr_box`,
@@ -164,5 +165,4 @@ of 1. Exercises 13 and 14 are not formalized, as `PLAN.md` says.
 
 ## Suggested order of work
 
-One separate development remains: A3 (second countability). The unsettled rows of section D are
-optional.
+No separate development remains. The unsettled rows of section D are optional.
